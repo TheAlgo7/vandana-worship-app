@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     title: "Vandana",
   },
   verification: {
-    google: "1JHrQVJdLIR24UtyhUbz-NrEH6FFmGKOTGBs1ULxO6o",
+    google: ["1JHrQVJdLIR24UtyhUbz-NrEH6FFmGKOTGBs1ULxO6o", "MxqaCwxAP8zJ0ONeFeFu3_CskmEQLoC-P5OYlgk48wk"],
     other: { "msvalidate.01": "4E30504FDDA8C50529375865890F6A2D" },
   },
 };
