@@ -27,12 +27,17 @@ export async function generateMetadata({
   const { id } = await params;
   const song = await getSongById(id);
   if (!song) return {};
+  const hasHindi = song.languages_available.includes("hindi");
+  const hasHinglish = song.languages_available.includes("hinglish");
+  const scripts =
+    hasHindi && hasHinglish ? " in Hindi & Hinglish" : hasHindi ? " in Hindi" : hasHinglish ? " in Hinglish" : "";
+  const title = `${song.title} Lyrics${scripts}`;
   return {
-    title: `${song.title} Lyrics`,
+    title,
     description: song.seo_description,
     alternates: { canonical: `${BASE_URL}/song/${id}` },
     openGraph: {
-      title: `${song.title} Lyrics — Vandana`,
+      title: `${title} | Vandana`,
       description: song.seo_description,
       url: `${BASE_URL}/song/${id}`,
       type: "article",
