@@ -1,5 +1,5 @@
 # Vandana — Hindi & English Christian Worship Lyrics
-# https://vandanaapp.vercel.app
+# https://vandana.thealgothrim.com
 # Version: 1.1 | Updated: 2026-05-23
 
 ## About

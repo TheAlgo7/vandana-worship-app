@@ -10,7 +10,7 @@ export const revalidate = 3600;
 // appear, so their space is held from the start.
 const RESERVE_SPACE = `try{var s=localStorage,d=document.documentElement.dataset,p=function(k){return JSON.parse(s.getItem(k)||"[]").length},r=p("vandana-recently-viewed");if(r)d.hasRecents="";if(r>1&&!p("vandana-favourites")&&s.getItem("vandana-hint-longpress")!=="1")d.hasTip=""}catch(e){}`;
 
-const BASE_URL = "https://vandanaapp.vercel.app";
+const BASE_URL = "https://vandana.thealgothrim.com";
 
 export const metadata: Metadata = {
   title: "Song Library",

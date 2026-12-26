@@ -182,3 +182,22 @@ test("the first visit is not reloaded by the service worker", async ({ page }) =
 
   expect(await page.evaluate(() => (window as unknown as { stayed?: boolean }).stayed)).toBe(true);
 });
+
+test("opening the app does not write empty lists over saved ones", async ({ page }) => {
+  await page.goto("/app");
+  await expect(page.getByText(/^Aa Prabhu Yeshu Aa$/i).first()).toBeVisible();
+  await page.waitForTimeout(500);
+
+  const saved = await page.evaluate(() => [
+    localStorage.getItem("vandana-setlist"),
+    localStorage.getItem("vandana-favourites"),
+  ]);
+  expect(saved).toEqual([null, null]);
+
+  // Favourites carried over from the old address then have an empty place to land.
+  const moved = encodeURIComponent(JSON.stringify({ "vandana-favourites": '["chattan"]' }));
+  await page.goto("/setlist");
+  await page.goto(`/favourites#move=${moved}`);
+  await expect(page.getByText("Chattan", { exact: true }).first()).toBeVisible();
+  expect(new URL(page.url()).hash).toBe("");
+});

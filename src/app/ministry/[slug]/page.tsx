@@ -8,7 +8,7 @@ import { jsonLdHtml } from "@/lib/jsonLd";
 
 export const revalidate = 3600;
 
-const BASE_URL = "https://vandanaapp.vercel.app";
+const BASE_URL = "https://vandana.thealgothrim.com";
 
 export function generateStaticParams() {
   return MINISTRIES.map((m) => ({ slug: m.slug }));

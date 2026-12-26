@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { jsonLdHtml } from "@/lib/jsonLd";
 
-const BASE_URL = "https://vandanaapp.vercel.app";
+const BASE_URL = "https://vandana.thealgothrim.com";
 
 export const metadata: Metadata = {
   title: "About",
@@ -244,8 +244,11 @@ export default function AboutPage() {
                   Gaurav Kumar, The Algothrim
                 </a>
                 , a developer and church member. The app is a non-commercial, personal gift to the
-                Indian worship community, free to use, with no ads, no subscriptions, and no data
-                collection.
+                Indian worship community, free to use, with no ads, no subscriptions, and no
+                tracking.{" "}
+                <Link href="/privacy" style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                  Privacy
+                </Link>
               </p>
               <p style={{ fontSize: "var(--text-base)", lineHeight: 1.75, color: "var(--text-secondary)" }}>
                 All song lyrics are the property of their respective artists and ministries, reproduced

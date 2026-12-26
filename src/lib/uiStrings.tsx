@@ -143,6 +143,7 @@ const EN = {
   showSetlist: "Show Setlist",
   showSetlistHint: "Adds planning tools for worship leaders and teams.",
   about: "About",
+  privacy: "Privacy",
   aboutMeaning: "वंदना means to worship, to praise",
   aboutBody: "A modern, minimal worship lyrics app for the Indian church. Hindi and Hinglish lyrics, with a presentation mode for worship leaders.",
 
@@ -289,6 +290,7 @@ const HI: UIStrings = {
   showSetlist: "सेटलिस्ट दिखाएं",
   showSetlistHint: "वर्शिप लीडर और टीम के लिए गीतों का क्रम बनाने की सुविधा।",
   about: "ऐप के बारे में",
+  privacy: "गोपनीयता",
   aboutMeaning: "वंदना का अर्थ है आराधना और स्तुति करना",
   aboutBody: "भारतीय कलीसिया के लिए एक सरल वर्शिप लिरिक्स ऐप। बोल हिंदी और हिंग्लिश में, और वर्शिप लीडर के लिए प्रस्तुति मोड।",
 

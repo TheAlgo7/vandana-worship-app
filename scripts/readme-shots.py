@@ -12,7 +12,7 @@ import base64, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = os.environ.get('BASE', 'https://vandanaapp.vercel.app')
+BASE = os.environ.get('BASE', 'https://vandana.thealgothrim.com')
 OUT = Path('docs/readme/src/assets')
 OUT.mkdir(parents=True, exist_ok=True)
 UA = 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36'

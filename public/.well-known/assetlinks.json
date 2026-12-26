@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.thealgothrim.vandana",
+      "sha256_cert_fingerprints": [
+        "5F:E9:4B:AE:5B:66:43:4C:82:3E:F5:45:3D:C4:D4:61:64:CF:92:B8:55:88:E9:93:9B:1C:AB:47:C4:F5:33:14"
+      ]
+    }
+  }
+]

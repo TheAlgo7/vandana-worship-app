@@ -159,7 +159,7 @@ export async function shareCard(options: ShareCardOptions): Promise<ShareCardRes
 
     ctx.font = `26px ${bodyFamily}`;
     ctx.fillStyle = "rgba(133, 130, 148, 0.85)";
-    ctx.fillText("vandanaapp.vercel.app", WIDTH / 2, HEIGHT - 84);
+    ctx.fillText("vandana.thealgothrim.com", WIDTH / 2, HEIGHT - 84);
 
     // ── Export ──
     const blob = await new Promise<Blob | null>((resolve) =>

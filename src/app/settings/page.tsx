@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Heart, ListMusic } from "lucide-react";
 import BottomNav from "@/components/BottomNav";
@@ -299,7 +300,13 @@ function AboutCard() {
           Gaurav - The Algothrim
         </a>
       </p>
-      <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: 11, marginTop: 16 }}>
+      <Link
+        href="/privacy"
+        style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--accent)", fontWeight: 500, textDecoration: "none" }}
+      >
+        {t.privacy}
+      </Link>
+      <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: 11, marginTop: 4 }}>
         {APP_VERSION_LABEL}
       </p>
     </div>

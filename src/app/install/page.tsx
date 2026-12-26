@@ -7,7 +7,7 @@ import { APP_VERSION_LABEL } from "@/lib/appInfo";
 import { jsonLdHtml } from "@/lib/jsonLd";
 import styles from "./install.module.css";
 
-const SITE_URL = "https://vandanaapp.vercel.app";
+const SITE_URL = "https://vandana.thealgothrim.com";
 
 export const metadata: Metadata = {
   title: "Install Vandana: Add to Home Screen",
@@ -32,7 +32,7 @@ const installSchema = {
       name: "How do I install Vandana on iPhone?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Open vandanaapp.vercel.app in Safari, tap the Share button, then tap Add to Home Screen, then tap Add. On iOS 16.4 or newer the same option also appears in Chrome, Edge, and Firefox share menus. Vandana will appear on your home screen like a native app.",
+        text: "Open vandana.thealgothrim.com in Safari, tap the Share button, then tap Add to Home Screen, then tap Add. On iOS 16.4 or newer the same option also appears in Chrome, Edge, and Firefox share menus. Vandana will appear on your home screen like a native app.",
       },
     },
     {
@@ -40,7 +40,7 @@ const installSchema = {
       name: "How do I install Vandana on Android?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Open vandanaapp.vercel.app in Chrome. Tap the menu (three dots), then tap Add to Home screen, then tap Add. Vandana installs like a native app with no App Store required.",
+        text: "Open vandana.thealgothrim.com in Chrome. Tap the menu (three dots), then tap Add to Home screen, then tap Add. Vandana installs like a native app with no App Store required.",
       },
     },
     {
@@ -48,7 +48,7 @@ const installSchema = {
       name: "How do I install Vandana on desktop?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Open vandanaapp.vercel.app in Chrome or Edge and click the install icon in the address bar, then Install. In Safari on macOS, use File → Add to Dock. Vandana will open as a standalone desktop app.",
+        text: "Open vandana.thealgothrim.com in Chrome or Edge and click the install icon in the address bar, then Install. In Safari on macOS, use File → Add to Dock. Vandana will open as a standalone desktop app.",
       },
     },
     {

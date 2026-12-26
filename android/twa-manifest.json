@@ -1,0 +1,66 @@
+{
+  "packageId": "com.thealgothrim.vandana",
+  "host": "vandana.thealgothrim.com",
+  "name": "Vandana: Worship in Your Language",
+  "launcherName": "Vandana",
+  "display": "standalone",
+  "themeColor": "#0A0A0E",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#0A0A0E",
+  "enableNotifications": true,
+  "startUrl": "/app",
+  "iconUrl": "https://vandana.thealgothrim.com/icons/icon-512.png",
+  "maskableIconUrl": "https://vandana.thealgothrim.com/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "../../../Ongoing Apps Assets/Vandana/Keys/vandana-upload.jks",
+    "alias": "vandana-upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Song Library",
+      "shortName": "Library",
+      "url": "https://vandana.thealgothrim.com/app",
+      "chosenIconUrl": "https://vandana.thealgothrim.com/icons/icon-192.png"
+    },
+    {
+      "name": "Setlist",
+      "shortName": "Setlist",
+      "url": "https://vandana.thealgothrim.com/setlist",
+      "chosenIconUrl": "https://vandana.thealgothrim.com/icons/icon-192.png"
+    },
+    {
+      "name": "Favourites",
+      "shortName": "Favourites",
+      "url": "https://vandana.thealgothrim.com/favourites",
+      "chosenIconUrl": "https://vandana.thealgothrim.com/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "unknown",
+  "webManifestUrl": "https://vandana.thealgothrim.com/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://vandana.thealgothrim.com/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.0"
+}

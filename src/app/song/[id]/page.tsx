@@ -5,7 +5,7 @@ import { jsonLdHtml } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import SongView from "./SongView";
 
-const BASE_URL = "https://vandanaapp.vercel.app";
+const BASE_URL = "https://vandana.thealgothrim.com";
 
 // Lyric fixes land in Supabase between deploys. These pages are prerendered at
 // build (SEO), so a deploy already refreshes every song; weekly time-based

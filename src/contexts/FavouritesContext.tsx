@@ -46,12 +46,6 @@ export function FavouritesProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  /* Persist every change */
-  useEffect(() => {
-    if (!hydrated) return;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(favourites));
-  }, [favourites, hydrated]);
-
   /* Keep the most recent favourites readable offline (late-night prayer
      shouldn't depend on signal). Debounced so toggle bursts batch. */
   useEffect(() => {

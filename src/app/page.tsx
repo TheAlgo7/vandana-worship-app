@@ -5,7 +5,7 @@ import LandingNav from "@/components/LandingNav";
 import { APP_VERSION_LABEL } from "@/lib/appInfo";
 import styles from "./page.module.css";
 
-const SITE_URL = "https://vandanaapp.vercel.app";
+const SITE_URL = "https://vandana.thealgothrim.com";
 const DESC =
   "A reverent worship lyrics app for Hindi-speaking Christians. 2,800+ songs in Hinglish and Devanagari. Free, offline-first, no tracking.";
 

@@ -1,3 +1,4 @@
+import { ADDRESS_MOVE_SCRIPT } from "@/lib/addressMove";
 import type { Metadata, Viewport } from "next";
 import {
   Lora,
@@ -39,7 +40,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const SITE_URL = "https://vandanaapp.vercel.app";
+const SITE_URL = "https://vandana.thealgothrim.com";
 const SITE_DESCRIPTION =
   "Free Hindi and Hinglish Christian worship lyrics app for Indian churches. 2,800+ songs in Devanagari and Roman transliteration with presentation mode for worship teams. Built by The Algothrim.";
 
@@ -139,6 +140,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full">
+        <script dangerouslySetInnerHTML={{ __html: ADDRESS_MOVE_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdHtml(siteSchema) }}

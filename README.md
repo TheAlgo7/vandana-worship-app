@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vandanaapp.vercel.app"><img alt="Vandana: Open the app" src="https://img.shields.io/badge/Vandana-Open%20the%20app-9c7c45?style=for-the-badge"></a>
+  <a href="https://vandana.thealgothrim.com"><img alt="Vandana: Open the app" src="https://img.shields.io/badge/Vandana-Open%20the%20app-9c7c45?style=for-the-badge"></a>
 </p>
 
 <p align="center">

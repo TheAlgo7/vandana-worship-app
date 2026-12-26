@@ -1,6 +1,6 @@
 import type { Song } from "./getSongs";
 
-const BASE_URL = "https://vandanaapp.vercel.app";
+const BASE_URL = "https://vandana.thealgothrim.com";
 
 export function buildSongSchema(song: Song) {
   const hinglishLyrics = Object.values(song.lyrics.hinglish ?? {}).join("\n\n");

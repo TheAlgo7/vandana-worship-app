@@ -52,11 +52,6 @@ export function SetlistProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  useEffect(() => {
-    if (!hydrated) return;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(setlist));
-  }, [setlist, hydrated]);
-
   // Pre-cache setlist songs (reading + present pages) so tonight's set
   // survives church halls with no signal - even songs never opened before.
   // Debounced so rapid add/remove taps batch into one pass.
@@ -100,7 +95,11 @@ export function SetlistProvider({ children }: { children: ReactNode }) {
 
   // Undo for a cleared setlist. Songs added since then stay, after the old ones.
   const restoreSetlist = useCallback((ids: string[]) => {
-    setSetlist((prev) => [...ids, ...prev.filter((id) => !ids.includes(id))]);
+    setSetlist((prev) => {
+      const next = [...ids, ...prev.filter((id) => !ids.includes(id))];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      return next;
+    });
   }, []);
 
   const moveInSetlist = useCallback((id: string, direction: -1 | 1) => {

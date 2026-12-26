@@ -27,7 +27,7 @@ export async function generateMetadata({
   return {
     title: `${song.title}: Present`,
     robots: { index: false, follow: false },
-    alternates: { canonical: `https://vandanaapp.vercel.app/song/${id}` },
+    alternates: { canonical: `https://vandana.thealgothrim.com/song/${id}` },
   };
 }
 

@@ -170,11 +170,11 @@ export default function InstallTabs() {
             <div className={styles.step}>
               <div className={styles.stepNum}>1</div>
               <h2 className={styles.stepH3}>Open in Safari</h2>
-              <p className={styles.stepP}>Go to <b style={{ color: "var(--text-primary)" }}>vandanaapp.vercel.app</b> in Safari. It gives the smoothest install. On iOS 16.4 or newer, Chrome, Edge and Firefox can also add Vandana to your Home Screen from their share menus.</p>
+              <p className={styles.stepP}>Go to <b style={{ color: "var(--text-primary)" }}>vandana.thealgothrim.com</b> in Safari. It gives the smoothest install. On iOS 16.4 or newer, Chrome, Edge and Firefox can also add Vandana to your Home Screen from their share menus.</p>
               <div className={styles.mock} aria-hidden>
                 <div className={styles.mockIc}><ChevronLeft /></div>
                 <div className={styles.mockIc}><ChevronRight /></div>
-                <div className={styles.mockUrl}>vandanaapp.vercel.app</div>
+                <div className={styles.mockUrl}>vandana.thealgothrim.com</div>
                 <div className={styles.mockIc}><ThreeDots /></div>
               </div>
             </div>
@@ -216,7 +216,7 @@ export default function InstallTabs() {
                 <Image className={styles.dialogIcon} src="/icons/icon-192.png" alt="" aria-hidden width={36} height={36} />
                 <div className={styles.dialogText}>
                   <div className={styles.dialogTitle}>Vandana</div>
-                  <div className={styles.dialogSub}>vandanaapp.vercel.app</div>
+                  <div className={styles.dialogSub}>vandana.thealgothrim.com</div>
                 </div>
                 <span className={styles.dialogBtn}>Add</span>
               </div>
@@ -236,10 +236,10 @@ export default function InstallTabs() {
             <div className={styles.step}>
               <div className={styles.stepNum}>1</div>
               <h2 className={styles.stepH3}>Open in Chrome</h2>
-              <p className={styles.stepP}>Go to <b style={{ color: "var(--text-primary)" }}>vandanaapp.vercel.app</b> in Chrome (or another Chromium browser: Brave, Edge, Samsung Internet all work).</p>
+              <p className={styles.stepP}>Go to <b style={{ color: "var(--text-primary)" }}>vandana.thealgothrim.com</b> in Chrome (or another Chromium browser: Brave, Edge, Samsung Internet all work).</p>
               <div className={styles.mock} aria-hidden>
                 <div className={styles.mockIc}><ArrowRightLong /></div>
-                <div className={styles.mockUrl}>https://vandanaapp.vercel.app</div>
+                <div className={styles.mockUrl}>https://vandana.thealgothrim.com</div>
                 <div className={styles.mockIc}><ThreeDotsV /></div>
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function InstallTabs() {
               <h2 className={styles.stepH3}>Open the menu</h2>
               <p className={styles.stepP}>Tap the three-dot <b style={{ color: "var(--text-primary)" }}>⋮</b> menu in the top-right of Chrome. On some Androids you may see an install banner first: tap that instead and skip to step 4.</p>
               <div className={styles.mock} aria-hidden>
-                <div className={styles.mockUrl}>vandanaapp.vercel.app</div>
+                <div className={styles.mockUrl}>vandana.thealgothrim.com</div>
                 <div className={`${styles.mockIc} ${styles.mockIcHi}`}><ThreeDotsV hi /></div>
               </div>
             </div>
@@ -294,7 +294,7 @@ export default function InstallTabs() {
             <div className={styles.step}>
               <div className={styles.stepNum}>1</div>
               <h2 className={styles.stepH3}>Open in Chrome or Edge</h2>
-              <p className={styles.stepP}>Visit <b style={{ color: "var(--text-primary)" }}>vandanaapp.vercel.app</b> in <b style={{ color: "var(--text-primary)" }}>Chrome</b>, <b style={{ color: "var(--text-primary)" }}>Edge</b>, <b style={{ color: "var(--text-primary)" }}>Brave</b>, or <b style={{ color: "var(--text-primary)" }}>Arc</b>. In Safari on macOS, use <b style={{ color: "var(--text-primary)" }}>File → Add to Dock</b> instead.</p>
+              <p className={styles.stepP}>Visit <b style={{ color: "var(--text-primary)" }}>vandana.thealgothrim.com</b> in <b style={{ color: "var(--text-primary)" }}>Chrome</b>, <b style={{ color: "var(--text-primary)" }}>Edge</b>, <b style={{ color: "var(--text-primary)" }}>Brave</b>, or <b style={{ color: "var(--text-primary)" }}>Arc</b>. In Safari on macOS, use <b style={{ color: "var(--text-primary)" }}>File → Add to Dock</b> instead.</p>
               <div className={styles.desktopBar} aria-hidden>
                 <div className={styles.traffic}>
                   <span className={`${styles.trafficDot} ${styles.trafficR}`} />
@@ -303,7 +303,7 @@ export default function InstallTabs() {
                 </div>
                 <div className={styles.addressPill}>
                   <span style={{ color: "var(--accent)" }}>●</span>
-                  vandanaapp.vercel.app
+                  vandana.thealgothrim.com
                   <span style={{ opacity: 0.5 }}>⋮</span>
                 </div>
               </div>
@@ -320,7 +320,7 @@ export default function InstallTabs() {
                   <span className={`${styles.trafficDot} ${styles.trafficG}`} />
                 </div>
                 <div className={styles.addressPill}>
-                  <span>vandanaapp.vercel.app</span>
+                  <span>vandana.thealgothrim.com</span>
                   <span className={styles.installIcon}><DownloadIcon /></span>
                 </div>
               </div>
@@ -334,7 +334,7 @@ export default function InstallTabs() {
                 <Image className={styles.dialogIcon} src="/icons/icon-192.png" alt="" aria-hidden width={36} height={36} />
                 <div className={styles.dialogText}>
                   <div className={styles.dialogTitle}>Install app?</div>
-                  <div className={styles.dialogSub}>Vandana · vandanaapp.vercel.app</div>
+                  <div className={styles.dialogSub}>Vandana · vandana.thealgothrim.com</div>
                 </div>
                 <span className={styles.dialogBtn}>Install</span>
               </div>
