@@ -5,6 +5,9 @@
       "namespace": "android_app",
       "package_name": "com.thealgothrim.vandana",
       "sha256_cert_fingerprints": [
+        "8F:00:FF:1B:0B:70:2F:A7:79:C9:B4:69:B8:04:26:3E:F0:36:A6:75:67:02:88:DA:D9:E3:E8:FC:9F:94:8B:C8",
+        "73:A3:4E:4A:A8:58:B8:90:A2:A4:69:F3:D0:66:0A:70:05:83:25:90:C3:28:5A:AF:F6:97:18:E8:EE:E0:E4:24",
+        "1E:02:2B:A4:13:89:09:6E:2D:4C:11:B4:3B:59:A5:8A:68:EC:50:5E:24:09:DE:06:DE:E5:D5:3A:B6:20:90:33",
         "5F:E9:4B:AE:5B:66:43:4C:82:3E:F5:45:3D:C4:D4:61:64:CF:92:B8:55:88:E9:93:9B:1C:AB:47:C4:F5:33:14"
       ]
     }
