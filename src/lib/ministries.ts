@@ -19,7 +19,7 @@ export const MINISTRIES: MinistryConfig[] = [
     slug: "nations-of-worship",
     name: "Nations of Worship",
     description:
-      "Worship songs from Nations of Worship — Hindi and Hinglish Christian praise and worship music for Indian churches.",
+      "Worship songs from Nations of Worship: Hindi and Hinglish Christian praise and worship music for Indian churches.",
     filterBy: "church",
     filterValue: "Nations of Worship",
   },
@@ -35,7 +35,7 @@ export const MINISTRIES: MinistryConfig[] = [
     slug: "yeshua-band",
     name: "Yeshua Band",
     description:
-      "Worship songs by Yeshua Band — one of India's leading Hindi Christian worship artists with an extensive library of praise songs in Hindi and Hinglish.",
+      "Worship songs by Yeshua Band, one of India's leading Hindi Christian worship artists with an extensive library of praise songs in Hindi and Hinglish.",
     filterBy: "artist",
     filterValue: "Yeshua Band",
   },
@@ -51,7 +51,7 @@ export const MINISTRIES: MinistryConfig[] = [
     slug: "sheldon-bangera",
     name: "Sheldon Bangera",
     description:
-      "Hindi worship songs by Sheldon Bangera — popular Indian Christian worship artist. Lyrics available in Hinglish and Hindi.",
+      "Hindi worship songs by Sheldon Bangera, a popular Indian Christian worship artist. Lyrics available in Hinglish and Hindi.",
     filterBy: "artist",
     filterValue: "Sheldon Bangera",
   },
@@ -67,7 +67,7 @@ export const MINISTRIES: MinistryConfig[] = [
     slug: "jaago-music",
     name: "Jaago Music",
     description:
-      "Worship songs from Jaago Music — Hindi Christian worship music for praise and prayer gatherings.",
+      "Worship songs from Jaago Music: Hindi Christian worship music for praise and prayer gatherings.",
     filterBy: "artist",
     filterValue: "Jaago Music",
   },

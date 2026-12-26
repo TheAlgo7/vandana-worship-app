@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import { jsonLdHtml } from "@/lib/jsonLd";
 
 const BASE_URL = "https://vandanaapp.vercel.app";
@@ -129,14 +130,14 @@ export default function AboutPage() {
                   marginBottom: 16,
                 }}
               >
-                वंदना — to worship, to praise
+                वंदना means to worship, to praise
               </p>
               <p style={{ fontSize: "var(--text-base)", lineHeight: 1.75, color: "var(--text-secondary)", marginBottom: 12 }}>
                 Vandana is a free, modern worship lyrics app built for the Indian church. Every song
                 is available in both <strong style={{ color: "var(--text-primary)" }}>Hinglish</strong>{" "}
                 (Roman transliteration) and{" "}
                 <strong style={{ color: "var(--text-primary)" }}>Hindi</strong> (Devanagari script),
-                so every member of a congregation — regardless of literacy in either script — can
+                so every member of a congregation, whichever script they read, can
                 follow along and worship together.
               </p>
               <p style={{ fontSize: "var(--text-base)", lineHeight: 1.75, color: "var(--text-secondary)" }}>
@@ -182,8 +183,8 @@ export default function AboutPage() {
                   lineHeight: 1.6,
                 }}
               >
-                <li><strong style={{ color: "var(--text-primary)" }}>Isus Christos Ministries (ICM)</strong> — Ps. Arul Thomas &amp; Dr. Mahima John Arul</li>
-                <li><strong style={{ color: "var(--text-primary)" }}>Ankit Sajwan Ministries</strong> — FOLJ Church</li>
+                <li><strong style={{ color: "var(--text-primary)" }}>Isus Christos Ministries (ICM)</strong>: Ps. Arul Thomas &amp; Dr. Mahima John Arul</li>
+                <li><strong style={{ color: "var(--text-primary)" }}>Ankit Sajwan Ministries</strong>: FOLJ Church</li>
                 <li><strong style={{ color: "var(--text-primary)" }}>Bridge Music</strong></li>
                 <li><strong style={{ color: "var(--text-primary)" }}>Nations of Worship</strong></li>
                 <li>Various Indian Christian worship artists</li>
@@ -214,8 +215,8 @@ export default function AboutPage() {
                 Indian worship community.
               </p>
               <p style={{ fontSize: "var(--text-base)", lineHeight: 1.75, color: "var(--text-secondary)" }}>
-                "Isus Christos" (à¤ˆà¤¸à¥à¤¸ à¤•à¥à¤°à¤¿à¤¸à¥à¤¤à¥‹à¤¸) is the transliteration of "Jesus Christ" used in
-                Indian Christian traditions — a name declared over every song in this library.
+                "Isus Christos" (ईसुस क्रिस्तोस) is the transliteration of "Jesus Christ" used in
+                Indian Christian traditions, a name declared over every song in this library.
               </p>
             </section>
 
@@ -238,12 +239,12 @@ export default function AboutPage() {
                   href="https://thealgothrim.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: "var(--accent)", fontWeight: 500, textDecoration: "none" }}
+                  style={{ color: "var(--accent)", fontWeight: 500, textDecoration: "underline", textUnderlineOffset: 3 }}
                 >
-                  Gaurav Kumar — The Algothrim
+                  Gaurav Kumar, The Algothrim
                 </a>
                 , a developer and church member. The app is a non-commercial, personal gift to the
-                Indian worship community — free to use, with no ads, no subscriptions, and no data
+                Indian worship community, free to use, with no ads, no subscriptions, and no data
                 collection.
               </p>
               <p style={{ fontSize: "var(--text-base)", lineHeight: 1.75, color: "var(--text-secondary)" }}>
@@ -276,11 +277,11 @@ export default function AboutPage() {
                   lineHeight: 1.6,
                 }}
               >
-                <li>Next.js 15 · React 19 · TypeScript</li>
+                <li>Next.js 16 · React 19 · TypeScript</li>
                 <li>Tailwind CSS 4 · Sacred Noir design system</li>
                 <li>Supabase (song database)</li>
                 <li>Deployed on Vercel</li>
-                <li>Progressive Web App (PWA) — installable on iOS and Android</li>
+                <li>Progressive Web App (PWA), installable on iOS and Android</li>
               </ul>
             </section>
 
@@ -312,7 +313,7 @@ export default function AboutPage() {
                   href="https://github.com/TheAlgo7/vandana-worship-app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: "var(--accent)", textDecoration: "none" }}
+                  style={{ color: "var(--accent)", textDecoration: "underline", textUnderlineOffset: 3 }}
                 >
                   GitHub
                 </a>
@@ -327,13 +328,15 @@ export default function AboutPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
+                minHeight: 44,
                 fontSize: "var(--text-sm)",
                 fontWeight: 500,
                 color: "var(--accent)",
                 textDecoration: "none",
               }}
             >
-              â† Back to song library
+              <ChevronLeft size={16} aria-hidden="true" />
+              Back to song library
             </Link>
 
           </main>

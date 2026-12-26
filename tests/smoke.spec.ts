@@ -93,6 +93,7 @@ test("report-a-mistake link is a prefilled email", async ({ page }) => {
 
 test("song sections keep worship order", async ({ page }) => {
   await page.goto("/song/deewana-main-yeshu-ka");
+  await expect(page.locator(".section-label").first()).toBeVisible();
 
   let labels = await page.locator(".section-label").allTextContents();
 
@@ -109,11 +110,13 @@ test("song sections keep worship order", async ({ page }) => {
 
   labels = await page.locator(".section-label").allTextContents();
 
-  expect(labels.slice(0, 6)).toEqual([
+  expect(labels.slice(0, 8)).toEqual([
     "Verse 1",
     "Pre Chorus",
     "Chorus",
     "Verse 2",
+    "Pre Chorus 2",
+    "Chorus 2",
     "Rap",
     "Bridge",
   ]);
@@ -124,10 +127,58 @@ test("song sections keep worship order", async ({ page }) => {
   labels = await page.locator(".section-label").allTextContents();
 
   expect(labels.slice(0, 5)).toEqual([
-    "Verse 1",
+    "Intro",
     "Pre Chorus",
     "Chorus",
     "Verse 2",
     "Verse 3",
   ]);
+});
+
+test("auto-scroll moves the lyrics and a hand scroll stops it", async ({ page }) => {
+  await page.goto("/present/chattan");
+  await page.getByRole("button", { name: "Start auto-scroll" }).click();
+
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(30);
+  await page.mouse.wheel(0, 50);
+  await expect(page.getByRole("button", { name: "Start auto-scroll" })).toHaveCount(1);
+});
+
+test("clearing the setlist can be undone", async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem("vandana-setlist-enabled", "true");
+    localStorage.setItem("vandana-setlist", JSON.stringify(["chattan", "rehaai"]));
+  });
+  await page.goto("/setlist");
+
+  await page.getByRole("button", { name: "Clear setlist" }).click();
+  await expect(page.getByText("Setlist cleared")).toBeVisible();
+  await page.getByRole("button", { name: "Undo" }).click();
+
+  await expect(page.getByText("Chattan", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Rehaai", { exact: true }).first()).toBeVisible();
+});
+
+test("settings still show the saved choices after a reload", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("radio", { name: "Light" }).click();
+  await page.getByRole("button", { name: /Large text/ }).click();
+  await page.getByRole("radiogroup", { name: "Default Lyrics Language" }).getByRole("radio", { name: "Hindi" }).click();
+  await page.reload();
+
+  await expect(page.getByRole("radio", { name: "Light" })).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByRole("button", { name: /Large text/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("radiogroup", { name: "Default Lyrics Language" }).getByRole("radio", { name: "Hindi" }),
+  ).toHaveAttribute("aria-checked", "true");
+});
+
+test("the first visit is not reloaded by the service worker", async ({ page }) => {
+  await page.goto("/app");
+  await page.evaluate(() => {
+    (window as unknown as { stayed: boolean }).stayed = true;
+  });
+  await page.waitForTimeout(3000);
+
+  expect(await page.evaluate(() => (window as unknown as { stayed?: boolean }).stayed)).toBe(true);
 });

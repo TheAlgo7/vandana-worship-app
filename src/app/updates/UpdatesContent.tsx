@@ -11,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import DailyVerse from "@/components/DailyVerse";
+import { useUIStrings } from "@/lib/uiStrings";
 
 interface UpdateEntry {
   id: string;
@@ -84,6 +85,8 @@ export default function UpdatesContent({
   librarySongCount: number;
   songLinks: Record<string, string>;
 }) {
+  const { t } = useUIStrings();
+
   useEffect(() => {
     localStorage.setItem("vandana-updates-last-read", new Date().toISOString());
   }, []);
@@ -122,7 +125,7 @@ export default function UpdatesContent({
             letterSpacing: "-0.01em",
           }}
         >
-          Updates
+          {t.navUpdates}
         </h1>
       </header>
 
@@ -157,7 +160,7 @@ export default function UpdatesContent({
                 margin: 0,
               }}
             >
-              No updates yet
+              {t.updatesEmptyTitle}
             </p>
             <p
               style={{
@@ -168,14 +171,14 @@ export default function UpdatesContent({
                 margin: 0,
               }}
             >
-              New songs and library changes will appear here after they are published.
+              {t.updatesEmptyBody}
             </p>
           </div>
         ) : (
           <>
             <section
               className="updates-summary-mobile"
-              aria-label="Updates summary"
+              aria-label={t.navUpdates}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -188,8 +191,8 @@ export default function UpdatesContent({
                 border: "1px solid var(--border)",
               }}
             >
-              <SummaryStat label="Total songs" value={librarySongCount.toString()} />
-              <SummaryStat label="Latest update" value={latestUpdate} />
+              <SummaryStat label={t.totalSongs} value={librarySongCount.toString()} />
+              <SummaryStat label={t.latestUpdate} value={latestUpdate} />
             </section>
 
             {featured && (
@@ -227,7 +230,7 @@ export default function UpdatesContent({
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {group.items.length} {group.items.length === 1 ? "update" : "updates"}
+                    {group.items.length} {group.items.length === 1 ? t.updateWord : t.updatesWord}
                   </span>
                 </div>
 
@@ -254,7 +257,7 @@ export default function UpdatesContent({
         )}
       </main>
 
-      <aside className="page-aside-col" aria-label="Daily verse">
+      <aside className="page-aside-col" aria-label={t.verseOfDay}>
         <div className="page-aside-card">
           <DailyVerse />
         </div>
@@ -262,11 +265,11 @@ export default function UpdatesContent({
           className="page-aside-card"
           style={{ padding: "18px 20px" }}
         >
-          <p className="section-label" style={{ marginBottom: 14 }}>Library</p>
+          <p className="section-label" style={{ marginBottom: 14 }}>{t.libraryLabel}</p>
           <div style={{ display: "grid", gap: 14 }}>
             <div>
               <p style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>
-                Total Songs
+                {t.totalSongs}
               </p>
               <p style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)", fontSize: "var(--text-xl)", fontWeight: 600, lineHeight: 1, margin: 0 }}>
                 {librarySongCount}
@@ -274,7 +277,7 @@ export default function UpdatesContent({
             </div>
             <div>
               <p style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>
-                Latest Update
+                {t.latestUpdate}
               </p>
               <p style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)", fontSize: "var(--text-xl)", fontWeight: 600, lineHeight: 1, margin: 0 }}>
                 {latestUpdate}
@@ -295,12 +298,13 @@ function FeaturedUpdate({
   update: UpdateEntry;
   songLinks: Record<string, string>;
 }) {
+  const { t } = useUIStrings();
   const theme = getTheme(update.type);
   const Icon = theme.icon;
 
   return (
     <section
-      aria-label="Latest update"
+      aria-label={t.latestUpdate}
       style={{
         position: "relative",
         overflow: "hidden",
@@ -473,7 +477,7 @@ function UpdateRow({
                     lineHeight: 1.35,
                   }}
                 >
-                  {update.song_count} songs
+                  {update.song_count} {update.song_count === 1 ? "song" : "songs"}
                 </span>
               )}
             </div>
@@ -536,8 +540,8 @@ function SongChips({
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: 6,
-        marginTop: 12,
+        gap: "0 6px",
+        marginTop: 6,
       }}
     >
       {names.map((name) => {
@@ -558,21 +562,18 @@ function SongChips({
         } as const;
 
         return songId ? (
+          // The link is 44px tall for thumbs; the pill inside keeps its small look.
           <Link
             key={name}
             href={`/song/${songId}`}
-            aria-label={`Open ${name}`}
-            style={{
-              ...chipStyle,
-              transition:
-                "border-color 160ms ease, color 160ms ease, background 160ms ease",
-            }}
+            prefetch={false}
+            style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 44, minHeight: 44, maxWidth: "100%", textDecoration: "none" }}
           >
-            {name}
+            <span style={chipStyle}>{name}</span>
           </Link>
         ) : (
-          <span key={name} style={chipStyle}>
-            {name}
+          <span key={name} style={{ display: "inline-flex", alignItems: "center", minHeight: 44, maxWidth: "100%" }}>
+            <span style={chipStyle}>{name}</span>
           </span>
         );
       })}

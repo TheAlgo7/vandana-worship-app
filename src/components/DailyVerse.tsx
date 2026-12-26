@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Share2 } from "lucide-react";
 import verses from "@/data/verses.json";
 import { shareCard } from "@/lib/shareCard";
+import { useUIStrings } from "@/lib/uiStrings";
 
 type Period = "morning" | "afternoon" | "evening" | "night";
 
@@ -42,7 +43,16 @@ export default function DailyVerse() {
     });
   }, []);
 
-  if (!verse) return null;
+  // Same box while the verse is being picked, so nothing below it moves.
+  if (!verse) {
+    return (
+      <section
+        className="daily-verse"
+        aria-hidden="true"
+        style={{ padding: "14px 20px 8px", maxWidth: "40rem", margin: "0 auto" }}
+      />
+    );
+  }
 
   return (
     <section
@@ -55,7 +65,7 @@ export default function DailyVerse() {
       }}
     >
       {/* ── Label + share ── */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, margin: "0 0 10px 0" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, margin: "0 0 6px 0" }}>
         <p
           style={{
             fontFamily: verse.isHindi
@@ -65,7 +75,6 @@ export default function DailyVerse() {
             fontWeight: 700,
             letterSpacing: verse.isHindi ? "0.05em" : "var(--tracking-widest)",
             color: "var(--accent)",
-            opacity: 0.65,
             margin: 0,
             textTransform: verse.isHindi ? "none" : "uppercase" as React.CSSProperties["textTransform"],
           }}
@@ -115,6 +124,7 @@ function VerseShareButton({
 }: {
   verse: { text: string; reference: string; isHindi: boolean };
 }) {
+  const { t } = useUIStrings();
   const handleShare = useCallback(() => {
     void shareCard({
       lines: [`“${verse.text}”`],
@@ -128,14 +138,14 @@ function VerseShareButton({
     <button
       type="button"
       onClick={handleShare}
-      aria-label="Share verse as image"
+      aria-label={t.shareVerse}
       style={{
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        width: 40,
-        height: 40,
-        marginRight: -10,
+        width: 44,
+        height: 44,
+        marginRight: -12,
         border: "none",
         borderRadius: "var(--radius-pill)",
         background: "transparent",

@@ -2,18 +2,21 @@
 
 import { useFavourites } from "@/contexts/FavouritesContext";
 import type { SongMeta } from "@/lib/getSongs";
+import LibraryStatus from "@/components/LibraryStatus";
+import { useSongLibrary } from "@/lib/songLibraryClient";
 import SongCard from "@/components/SongCard";
 import Link from "next/link";
 import { HeartOff, Search } from "lucide-react";
 import { useUIStrings } from "@/lib/uiStrings";
 import DailyVerse from "@/components/DailyVerse";
 
-export default function FavouritesContent({ songs }: { songs: SongMeta[] }) {
+export default function FavouritesContent() {
+  const { songs, failed, retry } = useSongLibrary();
   const { favourites, toggleFavourite, isFavourite } = useFavourites();
   const { t } = useUIStrings();
 
   const favSongs = favourites
-    .map((id) => songs.find((s) => s.id === id))
+    .map((id) => songs?.find((s) => s.id === id))
     .filter(Boolean) as SongMeta[];
 
   return (
@@ -43,8 +46,11 @@ export default function FavouritesContent({ songs }: { songs: SongMeta[] }) {
         )}
       </header>
 
-      {favSongs.length === 0 ? (
-        <div
+      {favourites.length > 0 && !songs ? (
+        <LibraryStatus failed={failed} onRetry={retry} />
+      ) : favSongs.length === 0 ? (
+        <main
+          id="main-content"
           style={{
             display: "flex",
             flexDirection: "column",
@@ -90,7 +96,7 @@ export default function FavouritesContent({ songs }: { songs: SongMeta[] }) {
             <Search size={16} aria-hidden="true" />
             {t.browseSongs}
           </Link>
-        </div>
+        </main>
       ) : (
         <div className="page-desktop-grid">
           <main id="main-content" className="page-list-main" style={{ padding: "0 20px", paddingTop: 20, paddingBottom: "calc(var(--nav-clearance) + 16px)" }}>
@@ -103,7 +109,7 @@ export default function FavouritesContent({ songs }: { songs: SongMeta[] }) {
               />
             ))}
           </main>
-          <aside className="page-aside-col" aria-label="Daily verse">
+          <aside className="page-aside-col" aria-label={t.verseOfDay}>
             <div className="page-aside-card">
               <DailyVerse />
             </div>

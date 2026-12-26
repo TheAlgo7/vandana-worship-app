@@ -9,7 +9,9 @@ import {
   showLocalNotification,
   urlBase64ToUint8Array,
 } from "@/lib/pushNotifications";
+import { useUIStrings, type UIStrings } from "@/lib/uiStrings";
 
+type MessageKey = Extract<keyof UIStrings, `push${string}`>;
 type State = "unsupported" | "blocked" | "off" | "checking" | "loading" | "on" | "error";
 
 async function readError(response: Response) {
@@ -19,7 +21,8 @@ async function readError(response: Response) {
 
 export default function NotificationToggle() {
   const [state, setState] = useState<State>("off");
-  const [message, setMessage] = useState<string>("");
+  const [message, setMessage] = useState<MessageKey | null>(null);
+  const { t } = useUIStrings();
 
   useEffect(() => {
     let cancelled = false;
@@ -48,13 +51,14 @@ export default function NotificationToggle() {
         setState(sub ? "on" : "off");
         setMessage(
           sub
-            ? "This device is subscribed."
-            : "Permission is allowed, but this device is not subscribed yet."
+            ? "pushOnDevice"
+            : "pushNotSubscribed"
         );
       } catch (error) {
         if (cancelled) return;
         setState("error");
-        setMessage(error instanceof Error ? error.message : "Could not check notification status.");
+        console.error(error);
+        setMessage("pushError");
       }
     }
 
@@ -66,13 +70,13 @@ export default function NotificationToggle() {
 
   async function enable() {
     setState("loading");
-    setMessage("");
+    setMessage(null);
 
     try {
       const vapidPublicKey = getVapidPublicKey();
       if (!vapidPublicKey) {
         setState("error");
-        setMessage("Notifications are not configured for this build.");
+        setMessage("pushError");
         return;
       }
 
@@ -83,13 +87,13 @@ export default function NotificationToggle() {
 
       if (permission === "denied") {
         setState("blocked");
-        setMessage("Notifications are blocked. Enable them in browser or Android app settings.");
+        setMessage("pushBlockedHelp");
         return;
       }
 
       if (permission !== "granted") {
         setState("off");
-        setMessage("Notifications were not enabled. Tap again when you are ready to allow them.");
+        setMessage("pushNotEnabled");
         return;
       }
 
@@ -111,12 +115,13 @@ export default function NotificationToggle() {
       if (!res.ok) {
         await subscription.unsubscribe().catch(() => undefined);
         setState("error");
-        setMessage(await readError(res));
+        console.error(await readError(res));
+        setMessage("pushError");
         return;
       }
 
       setState("on");
-      setMessage("Notifications are on for this device.");
+      setMessage("pushOnDevice");
       await showLocalNotification(
         registration,
         "Vandana notifications are on",
@@ -124,13 +129,14 @@ export default function NotificationToggle() {
       ).catch(() => undefined);
     } catch (error) {
       setState("error");
-      setMessage(error instanceof Error ? error.message : "Could not enable notifications.");
+      console.error(error);
+      setMessage("pushError");
     }
   }
 
   async function disable() {
     setState("loading");
-    setMessage("");
+    setMessage(null);
 
     try {
       const registration = await ensurePushRegistration();
@@ -146,16 +152,17 @@ export default function NotificationToggle() {
       }
 
       setState("off");
-      setMessage("Notifications are off for this device.");
+      setMessage("pushOffDevice");
     } catch (error) {
       setState("error");
-      setMessage(error instanceof Error ? error.message : "Could not disable notifications.");
+      console.error(error);
+      setMessage("pushError");
     }
   }
 
   async function sendTest() {
     if (state !== "on") return;
-    setMessage("");
+    setMessage(null);
 
     try {
       const registration = await ensurePushRegistration();
@@ -164,17 +171,18 @@ export default function NotificationToggle() {
         "Vandana test notification",
         "Your device can show Vandana notifications."
       );
-      setMessage("Test notification sent to this device.");
+      setMessage("pushTestSent");
     } catch (error) {
       setState("error");
-      setMessage(error instanceof Error ? error.message : "Could not send a test notification.");
+      console.error(error);
+      setMessage("pushError");
     }
   }
 
   if (state === "unsupported") {
     return (
       <p style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)", padding: "14px 16px", background: "var(--bg-surface)", borderRadius: "var(--radius-md)", border: "1px solid var(--border)", margin: 0 }}>
-        Notifications are not supported in this browser.
+        {t.pushUnsupported}
       </p>
     );
   }
@@ -182,7 +190,7 @@ export default function NotificationToggle() {
   const isBlocked = state === "blocked";
   const isOn = state === "on";
   const isBusy = state === "loading" || state === "checking";
-  const statusLabel = isBusy ? "Checking" : isOn ? "On" : isBlocked ? "Blocked" : "Off";
+  const statusLabel = isBusy ? t.pushChecking : isOn ? t.pushOn : isBlocked ? t.pushBlocked : t.pushOff;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -200,10 +208,10 @@ export default function NotificationToggle() {
       >
         <div>
           <p style={{ fontSize: "var(--text-base)", fontWeight: 500, margin: 0 }}>
-            Push Notifications
+            {t.pushTitle}
           </p>
           <p style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)", margin: "2px 0 0" }}>
-            Daily verse alerts
+            {t.pushHint}
           </p>
         </div>
 
@@ -224,7 +232,7 @@ export default function NotificationToggle() {
             aria-checked={isOn}
             onClick={isOn ? disable : enable}
             disabled={isBusy || isBlocked}
-            aria-label={isOn ? "Disable notifications" : "Enable notifications"}
+            aria-label={t.pushTitle}
             style={{
               display: "flex",
               alignItems: "center",
@@ -279,10 +287,7 @@ export default function NotificationToggle() {
           }}
         >
           <p style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)", margin: 0, lineHeight: 1.5 }}>
-            {message ||
-              (isBlocked
-                ? "Notifications are blocked. Enable them in browser or Android app settings."
-                : "Notifications are on for this device.")}
+            {t[message ?? (isBlocked ? "pushBlockedHelp" : "pushOnDevice")]}
           </p>
           {isOn && (
             <button
@@ -293,7 +298,7 @@ export default function NotificationToggle() {
                 borderRadius: "var(--radius-pill)",
                 background: "transparent",
                 color: "var(--text-secondary)",
-                minHeight: 34,
+                minHeight: 44,
                 padding: "0 12px",
                 fontSize: "var(--text-xs)",
                 fontWeight: 700,
@@ -301,7 +306,7 @@ export default function NotificationToggle() {
                 whiteSpace: "nowrap",
               }}
             >
-              Test
+              {t.pushTest}
             </button>
           )}
         </div>

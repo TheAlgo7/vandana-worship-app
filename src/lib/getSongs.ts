@@ -38,7 +38,7 @@ export interface SongLibraryResult {
   source: SongLibrarySource;
 }
 
-/** Minimal info for listing / cards. Lyrics intentionally excluded — the
+/** Minimal info for listing / cards. Lyrics intentionally excluded - the
  * lyric search corpus is served separately via /api/search-index so list
  * pages stay small. */
 export interface SongMeta {
@@ -126,7 +126,7 @@ async function fetchFromSupabase(): Promise<Song[] | null> {
 
       if (rows.length === 0) return null;
       const songs = rows.map(mapDbRowToSong);
-      // Known-artist songs first, then Unknown Artist — each group sorted by title
+      // Known-artist songs first, then Unknown Artist - each group sorted by title
       songs.sort((a, b) => {
         const aUnknown = a.artist === "Unknown Artist" ? 1 : 0;
         const bUnknown = b.artist === "Unknown Artist" ? 1 : 0;
@@ -244,7 +244,7 @@ export async function getAllSongMetasWithSource(): Promise<SongMetaLibraryResult
 
 /** [songId, normalizedLyrics] pairs for client-side lyric search.
  * Normalization strips Devanagari (queries are normalized the same way), so
- * only the Hinglish corpus is shipped — roughly half the raw lyric bytes. */
+ * only the Hinglish corpus is shipped - roughly half the raw lyric bytes. */
 export async function getLyricsSearchIndex(): Promise<[string, string][]> {
   const library = await getSongLibrary();
   const entries: [string, string][] = [];

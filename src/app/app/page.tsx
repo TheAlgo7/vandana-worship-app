@@ -6,6 +6,10 @@ import { jsonLdHtml } from "@/lib/jsonLd";
 
 export const revalidate = 3600;
 
+// Runs before first paint: notes whether recent songs or the long-press tip will
+// appear, so their space is held from the start.
+const RESERVE_SPACE = `try{var s=localStorage,d=document.documentElement.dataset,p=function(k){return JSON.parse(s.getItem(k)||"[]").length},r=p("vandana-recently-viewed");if(r)d.hasRecents="";if(r>1&&!p("vandana-favourites")&&s.getItem("vandana-hint-longpress")!=="1")d.hasTip=""}catch(e){}`;
+
 const BASE_URL = "https://vandanaapp.vercel.app";
 
 export const metadata: Metadata = {
@@ -18,13 +22,13 @@ export const metadata: Metadata = {
 export default async function AppHome() {
   const library = await getAllSongMetasWithSource();
 
-  // Song discovery happens via sitemap.xml — no need to inline thousands of
+  // Song discovery happens via sitemap.xml - no need to inline thousands of
   // ListItems (it added ~450KB of HTML on every visit).
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Vandana Worship Song Library",
-    description: `Hindi and Hinglish Christian worship lyrics — ${library.songs.length} songs for the Indian church`,
+    description: `Hindi and Hinglish Christian worship lyrics: ${library.songs.length} songs for the Indian church`,
     url: `${BASE_URL}/app`,
     mainEntity: {
       "@type": "ItemList",
@@ -39,6 +43,7 @@ export default async function AppHome() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(collectionSchema) }}
       />
+      <script dangerouslySetInnerHTML={{ __html: RESERVE_SPACE }} />
       <div style={{ minHeight: "100vh" }}>
         <HomeContent songs={library.songs} librarySource={library.source} />
         <BottomNav />

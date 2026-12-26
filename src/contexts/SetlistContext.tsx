@@ -19,6 +19,7 @@ interface SetlistCtx {
   removeFromSetlist: (id: string) => void;
   toggleSetlist: (id: string) => void;
   clearSetlist: () => void;
+  restoreSetlist: (ids: string[]) => void;
   isInSetlist: (id: string) => boolean;
   moveInSetlist: (id: string, direction: -1 | 1) => void;
 }
@@ -29,6 +30,7 @@ const SetlistContext = createContext<SetlistCtx>({
   removeFromSetlist: () => {},
   toggleSetlist: () => {},
   clearSetlist: () => {},
+  restoreSetlist: () => {},
   isInSetlist: () => false,
   moveInSetlist: () => {},
 });
@@ -56,7 +58,7 @@ export function SetlistProvider({ children }: { children: ReactNode }) {
   }, [setlist, hydrated]);
 
   // Pre-cache setlist songs (reading + present pages) so tonight's set
-  // survives church halls with no signal — even songs never opened before.
+  // survives church halls with no signal - even songs never opened before.
   // Debounced so rapid add/remove taps batch into one pass.
   useEffect(() => {
     if (!hydrated || setlist.length === 0) return;
@@ -96,6 +98,11 @@ export function SetlistProvider({ children }: { children: ReactNode }) {
     setSetlist([]);
   }, []);
 
+  // Undo for a cleared setlist. Songs added since then stay, after the old ones.
+  const restoreSetlist = useCallback((ids: string[]) => {
+    setSetlist((prev) => [...ids, ...prev.filter((id) => !ids.includes(id))]);
+  }, []);
+
   const moveInSetlist = useCallback((id: string, direction: -1 | 1) => {
     setSetlist((prev) => {
       const index = prev.indexOf(id);
@@ -121,6 +128,7 @@ export function SetlistProvider({ children }: { children: ReactNode }) {
         removeFromSetlist,
         toggleSetlist,
         clearSetlist,
+        restoreSetlist,
         isInSetlist,
         moveInSetlist,
       }}

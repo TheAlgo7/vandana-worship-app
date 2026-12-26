@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: "Vandana",
-    images: [{ url: "/icons/og-image.png", width: 1200, height: 630 }],
+    images: [{ url: "/icons/og-image.jpg", width: 1200, height: 630 }],
     type: "website",
     locale: "hi_IN",
   },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Vandana - Hindi & Hinglish Worship Lyrics",
     description: SITE_DESCRIPTION,
-    images: ["/icons/og-image.png"],
+    images: ["/icons/og-image.jpg"],
   },
   appleWebApp: {
     capable: true,
@@ -148,9 +148,9 @@ export default function RootLayout({
         </a>
         <div className="app-frame">
           <DesktopNav />
-          <main className="app-main">
+          <div className="app-main">
             <Providers>{children}</Providers>
-          </main>
+          </div>
         </div>
       </body>
     </html>

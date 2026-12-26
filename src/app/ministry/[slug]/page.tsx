@@ -28,7 +28,7 @@ export async function generateMetadata({
     description: ministry.description,
     alternates: { canonical: `${BASE_URL}/ministry/${slug}` },
     openGraph: {
-      title: `${ministry.name} — Hindi & Hinglish Worship Lyrics`,
+      title: `${ministry.name}: Hindi & Hinglish Worship Lyrics`,
       description: ministry.description,
       url: `${BASE_URL}/ministry/${slug}`,
       type: "website",
@@ -110,6 +110,7 @@ export default async function MinistryPage({
               textDecoration: "none",
               fontSize: "var(--text-sm)",
               fontWeight: 500,
+              minHeight: 44,
               flexShrink: 0,
             }}
           >

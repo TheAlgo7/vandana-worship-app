@@ -169,8 +169,8 @@ export default function InstallTabs() {
           <div className={styles.steps}>
             <div className={styles.step}>
               <div className={styles.stepNum}>1</div>
-              <h3 className={styles.stepH3}>Open in Safari</h3>
-              <p className={styles.stepP}>Go to <b style={{ color: "var(--text-primary)" }}>vandanaapp.vercel.app</b> in Safari — it gives the smoothest install. On iOS 16.4 or newer, Chrome, Edge and Firefox can also add Vandana to your Home Screen from their share menus.</p>
+              <h2 className={styles.stepH3}>Open in Safari</h2>
+              <p className={styles.stepP}>Go to <b style={{ color: "var(--text-primary)" }}>vandanaapp.vercel.app</b> in Safari. It gives the smoothest install. On iOS 16.4 or newer, Chrome, Edge and Firefox can also add Vandana to your Home Screen from their share menus.</p>
               <div className={styles.mock} aria-hidden>
                 <div className={styles.mockIc}><ChevronLeft /></div>
                 <div className={styles.mockIc}><ChevronRight /></div>
@@ -181,7 +181,7 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>2</div>
-              <h3 className={styles.stepH3}>Tap Share</h3>
+              <h2 className={styles.stepH3}>Tap Share</h2>
               <p className={styles.stepP}>Tap the <b style={{ color: "var(--text-primary)" }}>Share</b> button (the square with the arrow pointing up). It&rsquo;s in the bottom toolbar on iPhone, top toolbar on iPad.</p>
               <div className={styles.mock} aria-hidden>
                 <div className={styles.mockIc}><ChevronLeft /></div>
@@ -193,7 +193,7 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>3</div>
-              <h3 className={styles.stepH3}>Add to Home Screen</h3>
+              <h2 className={styles.stepH3}>Add to Home Screen</h2>
               <p className={styles.stepP}>Scroll down in the share sheet and tap <b style={{ color: "var(--text-primary)" }}>Add to Home Screen</b>. Confirm the name; the default <b style={{ color: "var(--text-primary)" }}>Vandana</b> is fine.</p>
               <div className={styles.shareSheet} aria-hidden>
                 <div className={styles.shareRow}><SendIcon /><span className={styles.shareLabel}>Send to…</span></div>
@@ -210,7 +210,7 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>4</div>
-              <h3 className={styles.stepH3}>You&rsquo;re done</h3>
+              <h2 className={styles.stepH3}>You&rsquo;re done</h2>
               <p className={styles.stepP}>The Vandana icon appears on your home screen. Tap it like any app: it opens fullscreen, with no Safari address bar.</p>
               <div className={styles.dialog} aria-hidden>
                 <Image className={styles.dialogIcon} src="/icons/icon-192.png" alt="" aria-hidden width={36} height={36} />
@@ -235,7 +235,7 @@ export default function InstallTabs() {
           <div className={styles.steps}>
             <div className={styles.step}>
               <div className={styles.stepNum}>1</div>
-              <h3 className={styles.stepH3}>Open in Chrome</h3>
+              <h2 className={styles.stepH3}>Open in Chrome</h2>
               <p className={styles.stepP}>Go to <b style={{ color: "var(--text-primary)" }}>vandanaapp.vercel.app</b> in Chrome (or another Chromium browser: Brave, Edge, Samsung Internet all work).</p>
               <div className={styles.mock} aria-hidden>
                 <div className={styles.mockIc}><ArrowRightLong /></div>
@@ -246,7 +246,7 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>2</div>
-              <h3 className={styles.stepH3}>Open the menu</h3>
+              <h2 className={styles.stepH3}>Open the menu</h2>
               <p className={styles.stepP}>Tap the three-dot <b style={{ color: "var(--text-primary)" }}>⋮</b> menu in the top-right of Chrome. On some Androids you may see an install banner first: tap that instead and skip to step 4.</p>
               <div className={styles.mock} aria-hidden>
                 <div className={styles.mockUrl}>vandanaapp.vercel.app</div>
@@ -256,7 +256,7 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>3</div>
-              <h3 className={styles.stepH3}>Add to Home screen</h3>
+              <h2 className={styles.stepH3}>Add to Home screen</h2>
               <p className={styles.stepP}>Tap <b style={{ color: "var(--text-primary)" }}>Add to Home screen</b> (sometimes labelled <b style={{ color: "var(--text-primary)" }}>Install app</b>). Chrome will preview the icon and label.</p>
               <div className={styles.androidMenu} aria-hidden>
                 <div className={styles.androidRow}><PlayIcon />New tab</div>
@@ -268,7 +268,7 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>4</div>
-              <h3 className={styles.stepH3}>Confirm Install</h3>
+              <h2 className={styles.stepH3}>Confirm Install</h2>
               <p className={styles.stepP}>Tap <b style={{ color: "var(--text-primary)" }}>Install</b>. The icon lands in your app drawer and home screen. Opens fullscreen, runs offline, behaves like a real Android app.</p>
               <div className={styles.dialog} aria-hidden>
                 <Image className={styles.dialogIcon} src="/icons/icon-192.png" alt="" aria-hidden width={36} height={36} />
@@ -293,7 +293,7 @@ export default function InstallTabs() {
           <div className={styles.steps}>
             <div className={styles.step}>
               <div className={styles.stepNum}>1</div>
-              <h3 className={styles.stepH3}>Open in Chrome or Edge</h3>
+              <h2 className={styles.stepH3}>Open in Chrome or Edge</h2>
               <p className={styles.stepP}>Visit <b style={{ color: "var(--text-primary)" }}>vandanaapp.vercel.app</b> in <b style={{ color: "var(--text-primary)" }}>Chrome</b>, <b style={{ color: "var(--text-primary)" }}>Edge</b>, <b style={{ color: "var(--text-primary)" }}>Brave</b>, or <b style={{ color: "var(--text-primary)" }}>Arc</b>. In Safari on macOS, use <b style={{ color: "var(--text-primary)" }}>File → Add to Dock</b> instead.</p>
               <div className={styles.desktopBar} aria-hidden>
                 <div className={styles.traffic}>
@@ -311,7 +311,7 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>2</div>
-              <h3 className={styles.stepH3}>Click the install icon</h3>
+              <h2 className={styles.stepH3}>Click the install icon</h2>
               <p className={styles.stepP}>In the address bar (right side), look for a small icon: a monitor with a down-arrow, or a &ldquo;+&rdquo; inside a frame. Hover shows <b style={{ color: "var(--text-primary)" }}>Install Vandana</b>.</p>
               <div className={styles.desktopBar} aria-hidden>
                 <div className={styles.traffic}>
@@ -328,7 +328,7 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>3</div>
-              <h3 className={styles.stepH3}>Click Install</h3>
+              <h2 className={styles.stepH3}>Click Install</h2>
               <p className={styles.stepP}>A confirmation dialog appears. Click <b style={{ color: "var(--text-primary)" }}>Install</b>. Vandana opens in its own window: no browser chrome, just the app.</p>
               <div className={styles.dialog} aria-hidden>
                 <Image className={styles.dialogIcon} src="/icons/icon-192.png" alt="" aria-hidden width={36} height={36} />
@@ -342,9 +342,9 @@ export default function InstallTabs() {
 
             <div className={styles.step}>
               <div className={styles.stepNum}>4</div>
-              <h3 className={styles.stepH3}>Pin or launch</h3>
+              <h2 className={styles.stepH3}>Pin or launch</h2>
               <p className={styles.stepP}>The Vandana window stays open. Mac: it&rsquo;s in <b style={{ color: "var(--text-primary)" }}>Launchpad</b> and you can keep it in the <b style={{ color: "var(--text-primary)" }}>Dock</b>. Windows: it&rsquo;s in <b style={{ color: "var(--text-primary)" }}>Start</b>, pin to taskbar with right-click.</p>
-              <p className={styles.stepP} style={{ opacity: 0.7 }}>
+              <p className={styles.stepP}>
                 <kbd style={{ display: "inline-block", padding: "1px 7px", background: "rgba(255,255,255,0.06)", border: "0.5px solid rgba(255,255,255,0.10)", borderBottomWidth: 1.5, borderRadius: 5, fontFamily: "ui-monospace, monospace", fontSize: 12 }}>⌘</kbd>
                 {" + "}
                 <kbd style={{ display: "inline-block", padding: "1px 7px", background: "rgba(255,255,255,0.06)", border: "0.5px solid rgba(255,255,255,0.10)", borderBottomWidth: 1.5, borderRadius: 5, fontFamily: "ui-monospace, monospace", fontSize: 12 }}>Space</kbd>

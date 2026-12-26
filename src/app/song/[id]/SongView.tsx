@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ChevronLeft, Flag, Heart, Image as ImageIcon, Link2, ListPlus, ListX, Share2 } from "lucide-react";
 import type { Song, Language } from "@/lib/getSongs";
@@ -50,6 +50,8 @@ export default function SongView({ song }: SongViewProps) {
   const [scrolled, setScrolled] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [shareMenuOpen, setShareMenuOpen] = useState(false);
+  const shareButtonRef = useRef<HTMLButtonElement | null>(null);
+  const shareMenuRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const { favourites, toggleFavourite } = useFavourites();
   const { isInSetlist, toggleSetlist } = useSetlist();
@@ -95,6 +97,26 @@ export default function SongView({ song }: SongViewProps) {
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
+
+  // Share menu keyboard: focus moves in on open, arrows move between items,
+  // Escape or Tab closes and Escape hands focus back to the button.
+  useEffect(() => {
+    if (!shareMenuOpen) return;
+    shareMenuRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus({ preventScroll: true });
+  }, [shareMenuOpen]);
+  const onShareMenuKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape" || event.key === "Tab") {
+      setShareMenuOpen(false);
+      if (event.key === "Escape") shareButtonRef.current?.focus();
+      return;
+    }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    items[(index + step + items.length) % items.length]?.focus();
+  };
 
   // Share handlers
   const handleShareLink = useCallback(async () => {
@@ -151,7 +173,7 @@ export default function SongView({ song }: SongViewProps) {
   )}`;
 
   return (
-    <div className="song-view-shell">
+    <main id="main-content" className="song-view-shell">
       {/* Top bar */}
       <div className="song-topbar">
         {/* Back button */}
@@ -191,7 +213,7 @@ export default function SongView({ song }: SongViewProps) {
         {/* Heart favourite toggle */}
         <button
           onClick={() => toggleFavourite(song.id)}
-          aria-label={isFavourite ? "Remove from favourites" : "Add to favourites"}
+          aria-label={isFavourite ? t.removeFavourite : t.addFavourite}
           style={{
             display: "flex",
             alignItems: "center",
@@ -214,7 +236,9 @@ export default function SongView({ song }: SongViewProps) {
         <div style={{ position: "relative", flexShrink: 0 }}>
           <button
             onClick={() => setShareMenuOpen((open) => !open)}
-            aria-label="Share song"
+            ref={shareButtonRef}
+            aria-label={t.shareSong}
+            aria-haspopup="menu"
             aria-expanded={shareMenuOpen}
             style={{
               display: "flex",
@@ -241,7 +265,10 @@ export default function SongView({ song }: SongViewProps) {
                 style={{ position: "fixed", inset: 0, zIndex: 90 }}
               />
               <div
+                ref={shareMenuRef}
                 role="menu"
+                aria-label={t.shareSong}
+                onKeyDown={onShareMenuKeyDown}
                 className="fade-up"
                 style={{
                   position: "absolute",
@@ -310,7 +337,7 @@ export default function SongView({ song }: SongViewProps) {
         {setlistEnabled && (
           <button
             onClick={() => toggleSetlist(song.id)}
-            aria-label={queued ? "Remove from setlist" : "Add to setlist"}
+            aria-label={queued ? t.removeSetlist : t.addSetlist}
             style={{
               display: "flex",
               alignItems: "center",
@@ -426,7 +453,7 @@ export default function SongView({ song }: SongViewProps) {
       </div>
 
       {/* Lyrics */}
-      <div className="lyrics-text" lang={lang === "hindi" ? "hi" : "en"}>
+      <div className={lang === "hindi" ? "lyrics-text lyrics-text-hindi" : "lyrics-text"} lang={lang === "hindi" ? "hi" : "en"}>
         {sectionEntries.map(([key, text]) => (
           <section key={key} style={{ marginBottom: 28 }}>
             <h2 className="section-label" aria-label={formatSectionLabel(key)}>
@@ -453,7 +480,10 @@ export default function SongView({ song }: SongViewProps) {
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                padding: "8px 16px",
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: 44,
+                padding: "0 16px",
                 borderRadius: "var(--radius-pill)",
                 border: "1px solid var(--border)",
                 fontSize: "var(--text-xs)",
@@ -470,7 +500,10 @@ export default function SongView({ song }: SongViewProps) {
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                padding: "8px 16px",
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: 44,
+                padding: "0 16px",
                 borderRadius: "var(--radius-pill)",
                 border: "1px solid var(--border)",
                 fontSize: "var(--text-xs)",
@@ -484,7 +517,7 @@ export default function SongView({ song }: SongViewProps) {
         </div>
       )}
 
-      {/* Lyric correction loop — the congregation knows when a line is wrong */}
+      {/* Lyric correction loop - the congregation knows when a line is wrong */}
       <a
         href={reportMailto}
         style={{
@@ -504,7 +537,7 @@ export default function SongView({ song }: SongViewProps) {
 
         </div>
 
-        <aside className="song-side-panel" aria-label="Song details">
+        <aside className="song-side-panel" aria-label={t.songDetails}>
           <div
             style={{
               background: "var(--bg-surface)",
@@ -513,11 +546,11 @@ export default function SongView({ song }: SongViewProps) {
               padding: 18,
             }}
           >
-            <p className="section-label" style={{ marginBottom: 14 }}>Song Details</p>
+            <p className="section-label" style={{ marginBottom: 14 }}>{t.songDetails}</p>
             <div style={{ display: "grid", gap: 14 }}>
               <div>
                 <p style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>
-                  Artist
+                  {t.artist}
                 </p>
                 <p style={{ color: "var(--text-primary)", fontSize: "var(--text-sm)", fontWeight: 600, margin: 0 }}>
                   {song.artist}
@@ -526,7 +559,7 @@ export default function SongView({ song }: SongViewProps) {
               {song.church && (
                 <div>
                   <p style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>
-                    Ministry
+                    {t.ministry}
                   </p>
                   <p style={{ color: "var(--text-primary)", fontSize: "var(--text-sm)", fontWeight: 600, margin: 0 }}>
                     {song.church}
@@ -535,7 +568,7 @@ export default function SongView({ song }: SongViewProps) {
               )}
               <div>
                 <p style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>
-                  Languages
+                  {t.languages}
                 </p>
                 <p style={{ color: "var(--text-primary)", fontSize: "var(--text-sm)", fontWeight: 600, margin: 0 }}>
                   {song.languages_available.map((item) => (item === "hindi" ? "Hindi" : "Hinglish")).join(", ")}
@@ -544,7 +577,7 @@ export default function SongView({ song }: SongViewProps) {
               {song.tags.length > 0 && (
                 <div>
                   <p style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 }}>
-                    Tags
+                    {t.tags}
                   </p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                     {song.tags.map((tag) => (
@@ -584,7 +617,7 @@ export default function SongView({ song }: SongViewProps) {
                 textDecoration: "none",
               }}
             >
-              Present
+              {t.present}
             </Link>
           </div>
           <div className="page-aside-card">
@@ -596,6 +629,7 @@ export default function SongView({ song }: SongViewProps) {
       {/* Toast */}
       {toast && (
         <div
+          role="status"
           style={{
             position: "fixed",
             bottom: 80,
@@ -616,7 +650,7 @@ export default function SongView({ song }: SongViewProps) {
           {toast}
         </div>
       )}
-    </div>
+    </main>
   );
 }
 

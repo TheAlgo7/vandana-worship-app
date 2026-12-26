@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────
-   Vandana — /install
+   Vandana: /install
    Steps for iOS, Android, Desktop.
    Mini OS-chrome mockups instead of screenshots.
    Pixel-matched to new-pages-idea/install.html
@@ -46,7 +46,8 @@
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  min-height: 44px;
   gap: 8px;
   font-family: var(--font-brand);
   font-size: 22px;
@@ -67,6 +68,8 @@
 }
 
 .backLink {
+  min-width: 44px;
+  justify-content: center;
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 13px;
@@ -460,7 +463,7 @@
 
 .dialogText { flex: 1; min-width: 0; }
 .dialogTitle { font-size: 12px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.01em; }
-.dialogSub { font-size: 11px; color: var(--text-muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dialogSub { font-size: 11px; color: #A19EB0; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .dialogBtn {
   background: linear-gradient(180deg, var(--nav-fill-top) 0%, var(--nav-fill-bottom) 100%);
@@ -586,8 +589,14 @@
 }
 
 .footerLink {
+  min-width: 44px;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text-secondary);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   margin: 0 10px;
   transition: color 200ms ease;
 }

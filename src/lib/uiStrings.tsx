@@ -11,7 +11,7 @@ import {
 
 /**
  * App-chrome language (navigation, headers, buttons, empty states).
- * Separate from the lyrics language preference — a Devanagari reader may
+ * Separate from the lyrics language preference - a Devanagari reader may
  * still prefer English UI, and vice versa.
  */
 export type UILanguage = "en" | "hi";
@@ -90,6 +90,87 @@ const EN = {
   defaultLanguage: "Default Lyrics Language",
   lyricsFontSize: "Lyrics Font Size",
   lyricsFontSizeHint: "Default size for all songs",
+
+  // Shared states
+  tryAgain: "Try again",
+  libraryLoadFailed: "Could not load your songs. Check your connection and try again.",
+  undo: "Undo",
+  setlistCleared: "Setlist cleared",
+  savedBadge: "Saved",
+  removedBadge: "Removed",
+  addFavourite: "Add to favourites",
+  removeFavourite: "Remove from favourites",
+  addSetlist: "Add to setlist",
+  removeSetlist: "Remove from setlist",
+  addNamedFavourite: "Add {title} to favourites",
+  removeNamedFavourite: "Remove {title} from favourites",
+  addNamedSetlist: "Add {title} to setlist",
+  removeNamedSetlist: "Remove {title} from setlist",
+  offlineMode: "Offline mode",
+  updateReady: "New version ready",
+  updateNow: "Update",
+  verseOfDay: "Verse of the Day",
+  shareVerse: "Share verse as image",
+  shareSong: "Share song",
+  filterByChurch: "Filter by church",
+
+  // Song details
+  songDetails: "Song Details",
+  artist: "Artist",
+  ministry: "Ministry",
+  languages: "Languages",
+  tags: "Tags",
+  lyricsLanguage: "Lyrics language",
+
+  // Present mode
+  exit: "Exit",
+  textSize: "Text size",
+  switchLanguage: "Switch lyrics language",
+  startScroll: "Start auto-scroll",
+  stopScroll: "Stop auto-scroll",
+  scrollOn: "Auto-scroll on",
+  scrollSpeed: "Scroll speed",
+  blankScreen: "Blank screen",
+  resumeLyrics: "Resume lyrics",
+  previousSong: "Previous song in setlist",
+  nextSong: "Next song in setlist",
+
+  // Settings, continued
+  sizeSmall: "Small text",
+  sizeMedium: "Medium text",
+  sizeLarge: "Large text",
+  worshipPlanning: "Worship Planning",
+  showSetlist: "Show Setlist",
+  showSetlistHint: "Adds planning tools for worship leaders and teams.",
+  about: "About",
+  aboutMeaning: "वंदना means to worship, to praise",
+  aboutBody: "A modern, minimal worship lyrics app for the Indian church. Hindi and Hinglish lyrics, with a presentation mode for worship leaders.",
+
+  // Notifications
+  notifications: "Notifications",
+  pushTitle: "Push Notifications",
+  pushHint: "Daily verse alerts",
+  pushUnsupported: "Notifications are not supported in this browser.",
+  pushChecking: "Checking",
+  pushOn: "On",
+  pushOff: "Off",
+  pushBlocked: "Blocked",
+  pushBlockedHelp: "Notifications are blocked. Enable them in browser or Android app settings.",
+  pushOnDevice: "Notifications are on for this device.",
+  pushOffDevice: "Notifications are off for this device.",
+  pushNotSubscribed: "Permission is allowed, but this device is not subscribed yet.",
+  pushNotEnabled: "Notifications were not enabled. Tap again when you are ready to allow them.",
+  pushError: "Could not update notifications. Please try again.",
+  pushTest: "Test",
+  pushTestSent: "Test notification sent to this device.",
+
+  // Updates
+  updatesEmptyTitle: "No updates yet",
+  updatesEmptyBody: "New songs and library changes will appear here after they are published.",
+  totalSongs: "Total Songs",
+  latestUpdate: "Latest Update",
+  updateWord: "update",
+  updatesWord: "updates",
 };
 
 export type UIStrings = typeof EN;
@@ -159,6 +240,81 @@ const HI: UIStrings = {
   defaultLanguage: "बोल की डिफ़ॉल्ट भाषा",
   lyricsFontSize: "बोल का आकार",
   lyricsFontSizeHint: "सभी गीतों के लिए डिफ़ॉल्ट आकार",
+
+  tryAgain: "फिर कोशिश करें",
+  libraryLoadFailed: "गीत लोड नहीं हो पाए। इंटरनेट जांचें और फिर कोशिश करें।",
+  undo: "वापस लाएं",
+  setlistCleared: "सेटलिस्ट खाली हो गई",
+  savedBadge: "जोड़ा गया",
+  removedBadge: "हटाया गया",
+  addFavourite: "पसंदीदा में जोड़ें",
+  removeFavourite: "पसंदीदा से हटाएं",
+  addSetlist: "सेटलिस्ट में जोड़ें",
+  removeSetlist: "सेटलिस्ट से हटाएं",
+  addNamedFavourite: "{title} पसंदीदा में जोड़ें",
+  removeNamedFavourite: "{title} पसंदीदा से हटाएं",
+  addNamedSetlist: "{title} सेटलिस्ट में जोड़ें",
+  removeNamedSetlist: "{title} सेटलिस्ट से हटाएं",
+  offlineMode: "ऑफ़लाइन मोड",
+  updateReady: "नया वर्शन तैयार है",
+  updateNow: "अपडेट करें",
+  verseOfDay: "आज का वचन",
+  shareVerse: "वचन को इमेज के रूप में शेयर करें",
+  shareSong: "गीत शेयर करें",
+  filterByChurch: "चर्च के अनुसार चुनें",
+
+  songDetails: "गीत की जानकारी",
+  artist: "गायक",
+  ministry: "मिनिस्ट्री",
+  languages: "भाषाएं",
+  tags: "टैग",
+  lyricsLanguage: "बोल की भाषा",
+
+  exit: "बाहर",
+  textSize: "अक्षर का आकार",
+  switchLanguage: "बोल की भाषा बदलें",
+  startScroll: "ऑटो-स्क्रॉल शुरू करें",
+  stopScroll: "ऑटो-स्क्रॉल रोकें",
+  scrollOn: "ऑटो-स्क्रॉल चालू है",
+  scrollSpeed: "स्क्रॉल की गति",
+  blankScreen: "स्क्रीन खाली करें",
+  resumeLyrics: "बोल फिर दिखाएं",
+  previousSong: "सेटलिस्ट का पिछला गीत",
+  nextSong: "सेटलिस्ट का अगला गीत",
+
+  sizeSmall: "छोटे अक्षर",
+  sizeMedium: "मध्यम अक्षर",
+  sizeLarge: "बड़े अक्षर",
+  worshipPlanning: "आराधना की तैयारी",
+  showSetlist: "सेटलिस्ट दिखाएं",
+  showSetlistHint: "वर्शिप लीडर और टीम के लिए गीतों का क्रम बनाने की सुविधा।",
+  about: "ऐप के बारे में",
+  aboutMeaning: "वंदना का अर्थ है आराधना और स्तुति करना",
+  aboutBody: "भारतीय कलीसिया के लिए एक सरल वर्शिप लिरिक्स ऐप। बोल हिंदी और हिंग्लिश में, और वर्शिप लीडर के लिए प्रस्तुति मोड।",
+
+  notifications: "नोटिफ़िकेशन",
+  pushTitle: "पुश नोटिफ़िकेशन",
+  pushHint: "हर दिन का वचन",
+  pushUnsupported: "इस ब्राउज़र में नोटिफ़िकेशन नहीं चलते।",
+  pushChecking: "जांच जारी है",
+  pushOn: "चालू",
+  pushOff: "बंद",
+  pushBlocked: "ब्लॉक",
+  pushBlockedHelp: "नोटिफ़िकेशन ब्लॉक हैं। ब्राउज़र या फ़ोन की सेटिंग्स से चालू करें।",
+  pushOnDevice: "इस डिवाइस पर नोटिफ़िकेशन चालू हैं।",
+  pushOffDevice: "इस डिवाइस पर नोटिफ़िकेशन बंद हैं।",
+  pushNotSubscribed: "अनुमति मिल गई है, पर इस डिवाइस पर नोटिफ़िकेशन अभी चालू नहीं हैं।",
+  pushNotEnabled: "नोटिफ़िकेशन चालू नहीं हुए। जब चाहें फिर टैप करें।",
+  pushError: "नोटिफ़िकेशन अपडेट नहीं हो पाए। फिर कोशिश करें।",
+  pushTest: "जांचें",
+  pushTestSent: "इस डिवाइस पर टेस्ट नोटिफ़िकेशन भेजा गया।",
+
+  updatesEmptyTitle: "अभी कोई अपडेट नहीं",
+  updatesEmptyBody: "नए गीत और बदलाव यहां दिखेंगे।",
+  totalSongs: "कुल गीत",
+  latestUpdate: "ताज़ा अपडेट",
+  updateWord: "अपडेट",
+  updatesWord: "अपडेट",
 };
 
 const STRINGS: Record<UILanguage, UIStrings> = { en: EN, hi: HI };

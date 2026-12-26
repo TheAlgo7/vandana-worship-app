@@ -56,13 +56,14 @@ export default function BottomNav() {
           .map(({ href, labelKey, shortLabelKey, Icon, exact, badge, feature }) => {
           const active = isActive(href, exact);
           const showDot = badge === "updates" && hasUnread && !active;
-          const label = t[labelKey];
+          const visibleLabel = t[shortLabelKey ?? labelKey];
 
           return (
             <Link
               key={href}
               href={href}
-              aria-label={label}
+              aria-label={visibleLabel}
+              prefetch={active ? false : null}
               aria-current={active ? "page" : undefined}
               lang={uiLang === "hi" ? "hi" : undefined}
               className={[
@@ -77,7 +78,7 @@ export default function BottomNav() {
                   <span aria-label="Unread updates" className={styles.dot} />
                 )}
               </span>
-              <span className={styles.label}>{shortLabelKey ? t[shortLabelKey] : label}</span>
+              <span className={styles.label}>{visibleLabel}</span>
             </Link>
           );
         })}

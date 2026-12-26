@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useUIStrings } from "@/lib/uiStrings";
 
 export default function ServiceWorkerRegistration() {
+  const { t } = useUIStrings();
   const [isOffline, setIsOffline] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
   const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);
+
+  const updateRequested = useRef(false);
 
   useEffect(() => {
     const syncOnlineState = () => setIsOffline(!navigator.onLine);
@@ -45,10 +49,18 @@ export default function ServiceWorkerRegistration() {
       }
     };
 
-    let refreshing = false;
+    // Reload only when Update was pressed. The first install also changes the
+    // controller, and reloading then would swallow whatever was being tapped.
     const onControllerChange = () => {
-      if (refreshing) return;
-      refreshing = true;
+      if (!updateRequested.current) {
+        // This page loaded before the worker existed, so save it for offline now.
+        navigator.serviceWorker.controller?.postMessage({
+          type: "CACHE_URLS",
+          urls: [window.location.pathname],
+        });
+        return;
+      }
+      updateRequested.current = false;
       window.location.reload();
     };
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
@@ -92,25 +104,29 @@ export default function ServiceWorkerRegistration() {
       }}
     >
       <span style={{ whiteSpace: "nowrap" }}>
-        {updateReady ? "New version ready" : "Offline mode"}
+        {updateReady ? t.updateReady : t.offlineMode}
       </span>
       {updateReady && (
         <button
           type="button"
-          onClick={() => waitingWorker?.postMessage({ type: "SKIP_WAITING" })}
+          onClick={() => {
+            updateRequested.current = true;
+            waitingWorker?.postMessage({ type: "SKIP_WAITING" });
+          }}
           style={{
             border: "none",
             borderRadius: "var(--radius-pill)",
             background: "var(--accent)",
             color: "var(--bg-base)",
-            padding: "6px 10px",
+            minHeight: 44,
+            padding: "0 16px",
             fontSize: "var(--text-xs)",
             fontWeight: 700,
             cursor: "pointer",
             whiteSpace: "nowrap",
           }}
         >
-          Update
+          {t.updateNow}
         </button>
       )}
     </div>

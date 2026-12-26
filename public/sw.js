@@ -1,4 +1,4 @@
-const STATIC_CACHE = "vandana-static-v11";
+const STATIC_CACHE = "vandana-static-v12";
 const RUNTIME_CACHE = "vandana-runtime-v7";
 const PRECACHE_URLS = [
   "/",
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   "/favourites",
   "/setlist",
   "/settings",
+  "/api/library",
   "/manifest.json",
   "/icons/favicon-32.png",
   "/icons/icon-192.png",
@@ -16,10 +17,25 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
-  );
+  // No skipWaiting here: a new version waits until the app is closed or the
+  // person presses Update, so nothing changes under them mid-song.
+  event.waitUntil(precache());
 });
+
+// Save the pages and the scripts, styles and fonts they load, so a page that was
+// never opened still works (not just displays) without signal.
+async function precache() {
+  const cache = await caches.open(STATIC_CACHE);
+  await cache.addAll(PRECACHE_URLS);
+  const assets = new Set();
+  for (const url of PRECACHE_URLS) {
+    const response = await cache.match(url);
+    if (!response?.headers.get("content-type")?.includes("text/html")) continue;
+    const html = await response.text();
+    for (const [path] of html.matchAll(/\/_next\/static\/[^"'\\\s)?]+/g)) assets.add(path);
+  }
+  await Promise.all([...assets].map((path) => cache.add(path).catch(() => {})));
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -91,9 +107,12 @@ async function networkFirst(request) {
     }
     return response;
   } catch {
-    const cached = await cache.match(request);
+    // The visited copy first, then the one saved at install. The library is the
+    // useful place to land when neither exists, not the marketing page.
+    const cached =
+      (await cache.match(request)) || (await caches.match(new URL(request.url).pathname));
     if (cached) return cached;
-    const home = await caches.match("/");
+    const home = (await cache.match("/app")) || (await caches.match("/app"));
     return home || Response.error();
   }
 }
@@ -129,7 +148,7 @@ self.addEventListener("notificationclick", (event) => {
 
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(RUNTIME_CACHE);
-  const cached = await cache.match(request);
+  const cached = (await cache.match(request)) || (await caches.match(request));
 
   const networkPromise = fetch(request)
     .then((response) => {

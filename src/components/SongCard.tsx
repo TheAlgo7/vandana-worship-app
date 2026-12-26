@@ -4,6 +4,7 @@ import { useRef, useState, useCallback, memo } from "react";
 import Link from "next/link";
 import { Heart, ListPlus, ListX, ChevronRight } from "lucide-react";
 import type { SongMeta } from "@/lib/getSongs";
+import { useUIStrings } from "@/lib/uiStrings";
 
 const LONG_PRESS_MS = 500;
 
@@ -37,6 +38,7 @@ function SongCardInner({
   /** The query substring inside `snippet` to highlight. */
   snippetHighlight?: string;
 }) {
+  const { t } = useUIStrings();
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const didLongPressRef = useRef(false);
   const [badge, setBadge] = useState<"added" | "removed" | null>(null);
@@ -213,8 +215,8 @@ function SongCardInner({
           type="button"
           onClick={handleFavouriteClick}
           aria-pressed={!!isFavourite}
-          aria-label={isFavourite ? `Remove ${song.title} from favourites` : `Add ${song.title} to favourites`}
-          title={isFavourite ? "Remove favourite" : "Add favourite"}
+          aria-label={(isFavourite ? t.removeNamedFavourite : t.addNamedFavourite).replace("{title}", () => song.title)}
+          title={isFavourite ? t.removeFavourite : t.addFavourite}
           style={{
             display: "flex",
             alignItems: "center",
@@ -245,8 +247,8 @@ function SongCardInner({
           type="button"
           onClick={handleSetlistClick}
           aria-pressed={!!isInSetlist}
-          aria-label={isInSetlist ? `Remove ${song.title} from setlist` : `Add ${song.title} to setlist`}
-          title={isInSetlist ? "Remove from setlist" : "Add to setlist"}
+          aria-label={(isInSetlist ? t.removeNamedSetlist : t.addNamedSetlist).replace("{title}", () => song.title)}
+          title={isInSetlist ? t.removeSetlist : t.addSetlist}
           style={{
             display: "flex",
             alignItems: "center",
@@ -291,7 +293,7 @@ function SongCardInner({
             whiteSpace: "nowrap",
           }}
         >
-          {badge === "added" ? "Saved" : "Removed"}
+          {badge === "added" ? t.savedBadge : t.removedBadge}
         </div>
       )}
     </div>
@@ -338,7 +340,7 @@ const SongCard = memo(SongCardInner, (prev, next) => (
   prev.snippet === next.snippet &&
   prev.snippetHighlight === next.snippetHighlight &&
   // Handlers are inline arrows (identity always changes), but their
-  // presence toggles whole buttons — e.g. enabling the setlist feature.
+  // presence toggles whole buttons - e.g. enabling the setlist feature.
   !!prev.onSetlistToggle === !!next.onSetlistToggle &&
   !!prev.onFavouriteToggle === !!next.onFavouriteToggle &&
   !!prev.onLongPress === !!next.onLongPress

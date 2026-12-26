@@ -3,7 +3,7 @@
  * native share sheet (Web Share API with files). Falls back to downloading
  * the PNG where file sharing isn't supported (e.g. desktop browsers).
  *
- * Built for the WhatsApp-forward culture of the Indian church — entirely
+ * Built for the WhatsApp-forward culture of the Indian church - entirely
  * client-side, no external services.
  */
 

@@ -10,16 +10,16 @@ import styles from "./install.module.css";
 const SITE_URL = "https://vandanaapp.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Install Vandana — Add to Home Screen",
+  title: "Install Vandana: Add to Home Screen",
   description:
-    "Install Vandana as a PWA on iPhone, Android, or desktop. No App Store needed — open in browser, tap Add to Home Screen, and worship offline.",
+    "Install Vandana as a PWA on iPhone, Android, or desktop. No App Store needed. Open in browser, tap Add to Home Screen, and worship offline.",
   alternates: { canonical: `${SITE_URL}/install` },
   openGraph: {
-    title: "Install Vandana — Add to Home Screen",
+    title: "Install Vandana: Add to Home Screen",
     description:
       "Step-by-step install guide for iOS Safari, Android Chrome, and desktop browsers. Free, offline-first Hindi worship lyrics app.",
     url: `${SITE_URL}/install`,
-    images: [{ url: `${SITE_URL}/icons/og-image.png`, width: 1200, height: 630 }],
+    images: [{ url: `${SITE_URL}/icons/og-image.jpg`, width: 1200, height: 630 }],
   },
 };
 
@@ -97,8 +97,9 @@ export default function InstallPage() {
         <LandingNav />
       </header>
 
+      <main id="main-content">
       {/* Hero */}
-      <section className={styles.hero} id="main-content">
+      <section className={styles.hero}>
         <div className={styles.heroGlow} aria-hidden />
         <Image
           className={styles.appIcon}
@@ -133,6 +134,8 @@ export default function InstallPage() {
           The browser will offer to install it when you&rsquo;re ready · {APP_VERSION_LABEL}
         </p>
       </section>
+
+      </main>
 
       {/* Footer */}
       <footer className={styles.footer}>

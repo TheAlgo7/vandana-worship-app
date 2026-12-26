@@ -16,7 +16,8 @@ export default function Error({
   }, [error]);
 
   return (
-    <div
+    <main
+      id="main-content"
       style={{
         maxWidth: '40rem',
         margin: '0 auto',
@@ -97,7 +98,7 @@ export default function Error({
           Back to home
         </Link>
       </div>
-    </div>
+    </main>
   );
 }
 

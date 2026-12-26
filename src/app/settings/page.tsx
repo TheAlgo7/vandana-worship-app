@@ -7,6 +7,8 @@ import BottomNav from "@/components/BottomNav";
 import DailyVerse from "@/components/DailyVerse";
 import FontSizeControl from "@/components/FontSizeControl";
 import NotificationToggle from "@/components/NotificationToggle";
+import OptionGroup from "@/components/OptionGroup";
+import { useHydrated } from "@/lib/useHydrated";
 import { useSetlistEnabled } from "@/lib/setlistPreference";
 import {
   DEFAULT_LANGUAGE_STORAGE_KEY,
@@ -21,9 +23,9 @@ const LANG_OPTIONS = [
   { value: "hindi", label: "हिंदी (Hindi)" },
 ];
 
-const UI_LANG_OPTIONS: { value: UILanguage; label: string }[] = [
-  { value: "en", label: "English" },
-  { value: "hi", label: "हिंदी" },
+const UI_LANG_OPTIONS: { value: UILanguage; label: string; lang: string }[] = [
+  { value: "en", label: "English", lang: "en" },
+  { value: "hi", label: "हिंदी", lang: "hi" },
 ];
 
 export default function SettingsPage() {
@@ -31,18 +33,20 @@ export default function SettingsPage() {
   const [setlistEnabled, setSetlistEnabled] = useSetlistEnabled();
   const { uiLang, setUILang, t } = useUIStrings();
 
-  // `theme` is undefined on the server; render the default until mounted.
-  const themeChoice = theme ?? "dark";
-
-  const [lang, setLang] = useState<string>(() => {
-    return getStoredDefaultLanguage();
-  });
+  // Saved choices only exist in the browser. Render the defaults until hydrated,
+  // then the saved ones, so the highlighted option is always the real one.
+  const hydrated = useHydrated();
+  const themeChoice = (hydrated && theme) || "dark";
+  const [pickedLang, setLang] = useState<string | null>(null);
+  const lang = pickedLang ?? (hydrated ? getStoredDefaultLanguage() : "hinglish");
 
   const handleLangChange = useCallback((val: string) => {
     if (!isLanguage(val)) return;
     setLang(val);
     localStorage.setItem(DEFAULT_LANGUAGE_STORAGE_KEY, val);
   }, []);
+
+  const handleUILangChange = (value: string) => setUILang(value === "hi" ? "hi" : "en");
 
   const THEME_OPTIONS = [
     { value: "dark", label: t.themeDark },
@@ -89,40 +93,7 @@ export default function SettingsPage() {
         {/* ── Appearance ── */}
         <section style={{ marginBottom: 36 }}>
           <p className="section-label">{t.appearance}</p>
-          <div
-            role="radiogroup"
-            aria-label={t.appearance}
-            style={{ display: "flex", gap: 10 }}
-          >
-            {THEME_OPTIONS.map((opt) => {
-              const active = themeChoice === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setTheme(opt.value)}
-                  style={{
-                    flex: 1,
-                    minHeight: 44,
-                    padding: "12px 0",
-                    borderRadius: "var(--radius-md)",
-                    border: "1px solid",
-                    borderColor: active ? "var(--accent)" : "var(--border)",
-                    background: active ? "var(--accent-dim)" : "transparent",
-                    color: active ? "var(--accent)" : "var(--text-secondary)",
-                    fontSize: "var(--text-sm)",
-                    fontWeight: active ? 600 : 400,
-                    cursor: "pointer",
-                    transition:
-                      "border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast)",
-                  }}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
+          <OptionGroup label={t.appearance} options={THEME_OPTIONS} value={themeChoice} onChange={setTheme} />
           <p style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)", marginTop: 8, lineHeight: 1.5 }}>
             {t.themeAutoHint}
           </p>
@@ -131,83 +102,13 @@ export default function SettingsPage() {
         {/* ── App Language (UI chrome) ── */}
         <section style={{ marginBottom: 36 }}>
           <p className="section-label">{t.appLanguage}</p>
-          <div
-            role="radiogroup"
-            aria-label={t.appLanguage}
-            style={{ display: "flex", gap: 10 }}
-          >
-            {UI_LANG_OPTIONS.map((opt) => {
-              const active = uiLang === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setUILang(opt.value)}
-                  lang={opt.value}
-                  style={{
-                    flex: 1,
-                    minHeight: 44,
-                    padding: "12px 0",
-                    borderRadius: "var(--radius-md)",
-                    border: "1px solid",
-                    borderColor: active ? "var(--accent)" : "var(--border)",
-                    background: active ? "var(--accent-dim)" : "transparent",
-                    color: active ? "var(--accent)" : "var(--text-secondary)",
-                    fontSize: "var(--text-sm)",
-                    fontWeight: active ? 600 : 400,
-                    fontFamily: opt.value === "hi" ? "var(--font-devanagari)" : undefined,
-                    cursor: "pointer",
-                    transition:
-                      "border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast)",
-                  }}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
+          <OptionGroup label={t.appLanguage} options={UI_LANG_OPTIONS} value={uiLang} onChange={handleUILangChange} />
         </section>
 
         {/* ── Default Language ── */}
         <section style={{ marginBottom: 36 }}>
           <p className="section-label">{t.defaultLanguage}</p>
-          <div
-            role="radiogroup"
-            aria-label={t.defaultLanguage}
-            style={{
-              display: "flex",
-              gap: 10,
-            }}
-          >
-            {LANG_OPTIONS.map((opt) => {
-              const active = lang === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => handleLangChange(opt.value)}
-                  style={{
-                    flex: 1,
-                    padding: "12px 0",
-                    borderRadius: "var(--radius-md)",
-                    border: "1px solid",
-                    borderColor: active ? "var(--accent)" : "var(--border)",
-                    background: active ? "var(--accent-dim)" : "transparent",
-                    color: active ? "var(--accent)" : "var(--text-secondary)",
-                    fontSize: "var(--text-sm)",
-                    fontWeight: active ? 600 : 400,
-                    cursor: "pointer",
-                    transition:
-                      "border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast)",
-                  }}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
+          <OptionGroup label={t.defaultLanguage} options={LANG_OPTIONS} value={lang} onChange={handleLangChange} />
         </section>
 
         {/* ── Lyrics Font Size ── */}
@@ -232,7 +133,7 @@ export default function SettingsPage() {
         </section>
 
         <section style={{ marginBottom: 36 }}>
-          <p className="section-label">Worship Planning</p>
+          <p className="section-label">{t.worshipPlanning}</p>
           <div
             style={{
               display: "flex",
@@ -264,10 +165,10 @@ export default function SettingsPage() {
               </span>
               <div style={{ minWidth: 0 }}>
                 <p style={{ fontSize: "var(--text-base)", fontWeight: 500, margin: 0 }}>
-                  Show Setlist
+                  {t.showSetlist}
                 </p>
                 <p style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)", lineHeight: 1.45, marginTop: 2 }}>
-                  Adds planning tools for worship leaders and teams.
+                  {t.showSetlistHint}
                 </p>
               </div>
             </div>
@@ -276,7 +177,7 @@ export default function SettingsPage() {
               role="switch"
               onClick={() => setSetlistEnabled(!setlistEnabled)}
               aria-checked={setlistEnabled}
-              aria-label={setlistEnabled ? "Hide Setlist from navigation" : "Show Setlist in navigation"}
+              aria-label={t.showSetlist}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -322,13 +223,13 @@ export default function SettingsPage() {
 
         {/* ── Notifications ── */}
         <section style={{ marginBottom: 36 }}>
-          <p className="section-label">Notifications</p>
+          <p className="section-label">{t.notifications}</p>
           <NotificationToggle />
         </section>
 
         {/* ── About (mobile only, on desktop it moves to the aside) ── */}
         <section className="settings-about-mobile">
-          <p className="section-label">About</p>
+          <p className="section-label">{t.about}</p>
           <div
             style={{
               padding: "16px",
@@ -342,7 +243,7 @@ export default function SettingsPage() {
         </section>
       </main>
 
-      <aside className="page-aside-col" aria-label="About Vandana">
+      <aside className="page-aside-col" aria-label={t.about}>
         <div className="page-aside-card">
           <DailyVerse />
         </div>
@@ -358,6 +259,7 @@ export default function SettingsPage() {
 }
 
 function AboutCard() {
+  const { t } = useUIStrings();
   return (
     <div
       style={{
@@ -370,10 +272,10 @@ function AboutCard() {
         Vandana
       </p>
       <p style={{ marginBottom: 12, color: "var(--text-muted)", fontSize: "var(--text-xs)", fontStyle: "italic" }}>
-        वंदना means to worship, to praise
+        {t.aboutMeaning}
       </p>
       <p style={{ marginBottom: 12 }}>
-        A modern, minimal worship lyrics app for the Indian church. Every song in both Hinglish and Hindi, with a presentation mode for worship leaders.
+        {t.aboutBody}
       </p>
       <p style={{ marginBottom: 12 }}>
         Built with the blessing of{" "}

@@ -41,7 +41,7 @@ export default async function Image({
             left: 0,
             right: 0,
             height: 3,
-            background: "#C9A22A",
+            background: "#C4AA7E",
           }}
         />
 
@@ -60,7 +60,7 @@ export default async function Image({
             style={{
               fontSize: 22,
               fontWeight: 700,
-              color: "#C9A22A",
+              color: "#C4AA7E",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
             }}
@@ -70,7 +70,7 @@ export default async function Image({
           <span
             style={{
               fontSize: 16,
-              color: "#4A4A5A",
+              color: "#87849A",
               letterSpacing: "0.02em",
             }}
           >
@@ -83,7 +83,7 @@ export default async function Image({
           style={{
             fontSize: titleSize,
             fontWeight: 700,
-            color: "#F5F0E8",
+            color: "#ECEAE4",
             lineHeight: 1.1,
             marginBottom: 20,
             maxWidth: "88%",
@@ -97,7 +97,7 @@ export default async function Image({
           <div
             style={{
               fontSize: 28,
-              color: "#8A8A9A",
+              color: "#87849A",
               marginBottom: 16,
               fontWeight: 500,
             }}
@@ -114,9 +114,9 @@ export default async function Image({
               style={{
                 fontSize: 15,
                 fontWeight: 600,
-                color: "#C9A22A",
-                background: "rgba(201, 162, 42, 0.12)",
-                border: "1px solid rgba(201, 162, 42, 0.3)",
+                color: "#C4AA7E",
+                background: "rgba(196, 170, 126, 0.12)",
+                border: "1px solid rgba(196, 170, 126, 0.3)",
                 padding: "5px 16px",
                 borderRadius: 999,
                 letterSpacing: "0.04em",

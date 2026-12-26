@@ -73,6 +73,7 @@ export default function DesktopNav() {
             <Link
               key={href}
               href={href}
+              prefetch={active ? false : null}
               aria-current={active ? "page" : undefined}
               lang={uiLang === "hi" ? "hi" : undefined}
               className={[
@@ -95,7 +96,7 @@ export default function DesktopNav() {
 
       {/* Footer */}
       <div className={styles.footer}>
-        <Link href="/about" className={styles.aboutLink}>About</Link>
+        <Link href="/about" className={styles.aboutLink}>{t.about}</Link>
         <p className={styles.version}>{APP_VERSION_LABEL}</p>
       </div>
     </aside>

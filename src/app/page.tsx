@@ -10,7 +10,7 @@ const DESC =
   "A reverent worship lyrics app for Hindi-speaking Christians. 2,800+ songs in Hinglish and Devanagari. Free, offline-first, no tracking.";
 
 export const metadata: Metadata = {
-  title: "Vandana — Hindi Worship Lyrics App",
+  title: "Vandana: Hindi Worship Lyrics App",
   description: DESC,
   alternates: {
     canonical: SITE_URL,
@@ -21,10 +21,10 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Vandana — Hindi & Hinglish Worship Lyrics",
+    title: "Vandana: Hindi & Hinglish Worship Lyrics",
     description: DESC,
     url: SITE_URL,
-    images: [{ url: `${SITE_URL}/icons/og-image.png`, width: 1200, height: 630 }],
+    images: [{ url: `${SITE_URL}/icons/og-image.jpg`, width: 1200, height: 630 }],
   },
 };
 
@@ -109,8 +109,9 @@ export default function LandingPage() {
         <LandingNav />
       </header>
 
+      <main id="main-content">
       {/* ── Hero ── */}
-      <section className={styles.hero} id="main-content">
+      <section className={styles.hero}>
         <div className={styles.heroGlow} aria-hidden />
 
         <div className={styles.eyebrow}>
@@ -153,7 +154,6 @@ export default function LandingPage() {
 
       {/* ── Bilingual ── */}
       <section className={styles.section} id="about">
-        <p className={styles.sectionLabel}>Two scripts. One worship.</p>
         <h2 className={styles.sectionH2}>
           However you read,
           <br />
@@ -188,7 +188,6 @@ export default function LandingPage() {
 
       {/* ── Pillars ── */}
       <section className={styles.section} style={{ paddingTop: 0 }}>
-        <p className={styles.sectionLabel}>Built for actual worship</p>
         <h2 className={styles.sectionH2}>
           Not a generic app
           <br />
@@ -239,7 +238,6 @@ export default function LandingPage() {
         className={styles.section}
         style={{ textAlign: "center", paddingTop: 40 }}
       >
-        <p className={`${styles.sectionLabel} ${styles.churchesSectionLabel}`}>A growing library</p>
         <h2 className={styles.churchesH2}>
           Songs from churches
           <br />
@@ -291,6 +289,8 @@ export default function LandingPage() {
           </a>
         </div>
       </section>
+
+      </main>
 
       {/* ── Footer ── */}
       <footer className={styles.footer}>

@@ -2,7 +2,8 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div
+    <main
+      id="main-content"
       style={{
         maxWidth: "40rem",
         margin: "0 auto",
@@ -49,6 +50,6 @@ export default function NotFound() {
       >
         ← Back to all songs
       </Link>
-    </div>
+    </main>
   );
 }

@@ -14,7 +14,7 @@ colors:
   ink-secondary: "#87849A"
   ink-muted: "#7A7788"
   light-primary: "#18151E"
-  light-secondary: "#6B6878"
+  light-secondary: "#5F5C6C"
   light-muted: "#6F6B79"
   border-dark: "#242330"
   border-light: "#E0DACE"

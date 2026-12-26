@@ -5,6 +5,7 @@ import { Search as MagnifyingGlass, SearchX, Heart, X } from "lucide-react";
 import type { SongLibrarySource, SongMeta } from "@/lib/getSongs";
 import { normalizeSearch } from "@/lib/searchText";
 import { useUIStrings } from "@/lib/uiStrings";
+import { seedSongLibrary } from "@/lib/songLibraryClient";
 import SongCard from "@/components/SongCard";
 import DailyVerse from "@/components/DailyVerse";
 import AppTitle from "@/components/AppTitle";
@@ -192,13 +193,18 @@ export default function HomeContent({
   const [setlistEnabled] = useSetlistEnabled();
   const { t } = useUIStrings();
 
+  /* Setlist and Favourites reuse this list instead of downloading it again */
+  useEffect(() => {
+    if (librarySource === "supabase") seedSongLibrary(songs);
+  }, [songs, librarySource]);
+
   /* Debounce query for expensive fuzzy search */
   useEffect(() => {
     const id = setTimeout(() => setDebouncedQuery(query), 120);
     return () => clearTimeout(id);
   }, [query]);
 
-  /* Lyric search corpus — fetched once, lazily, the moment the user shows
+  /* Lyric search corpus - fetched once, lazily, the moment the user shows
      search intent (focus or first keystroke). Keeps the page payload small
      while lyric matches still appear within a beat of typing. */
   const [lyricsIndex, setLyricsIndex] = useState<Map<string, string> | null>(null);
@@ -289,6 +295,7 @@ export default function HomeContent({
   const clearRecentSongs = () => {
     setRecentIds([]);
     localStorage.removeItem("vandana-recently-viewed");
+    delete document.documentElement.dataset.hasRecents;
   };
 
   const churches = useMemo(() => {
@@ -330,6 +337,7 @@ export default function HomeContent({
   }, []);
   const dismissHint = useCallback(() => {
     setHintState("hidden");
+    delete document.documentElement.dataset.hasTip;
     try {
       localStorage.setItem("vandana-hint-longpress", "1");
     } catch {
@@ -409,7 +417,7 @@ export default function HomeContent({
     ? SEARCH_BATCH_SIZE
     : SONG_BATCH_SIZE;
   const visibleSongs = filtered.slice(0, visibleCount);
-  // Show "more" for plain browse AND church-filtered browse (not search — that has its own button)
+  // Show "more" for plain browse AND church-filtered browse (not search - that has its own button)
   const canShowMore = !hasSearch && visibleSongs.length < filtered.length;
   const visibleBestSongs = hasSearch ? searchGroups.best.slice(0, visibleCount) : [];
   const relatedBudget = Math.max(0, visibleCount - visibleBestSongs.length);
@@ -465,7 +473,8 @@ export default function HomeContent({
         <div className="home-grid">
 
           {/* MAIN COLUMN */}
-          <div className="home-main">
+          <main id="main-content" className="home-main">
+            <h1 className="desktop-only sr-only">{t.libraryLabel}</h1>
             {/* Daily Verse - inline on mobile (desktop right panel handles it) */}
             <div className="mobile-only">
               <DailyVerse />
@@ -521,7 +530,7 @@ export default function HomeContent({
             </div>
 
             {/* Church Filter */}
-            <div role="group" aria-label="Filter by church" className="home-filter-row horizontal-fade-scroll" style={{ display: "flex", gap: 8, margin: "16px auto 0", padding: "0 20px", maxWidth: "40rem", overflowX: "auto", scrollbarWidth: "none" }}>
+            <div role="group" aria-label={t.filterByChurch} className="home-filter-row horizontal-fade-scroll" style={{ display: "flex", gap: 8, margin: "16px auto 0", padding: "0 20px", maxWidth: "40rem", overflowX: "auto", scrollbarWidth: "none" }}>
               <button
                 onClick={() => setActiveChurchKey(null)}
                 aria-pressed={!activeChurchKey}
@@ -544,13 +553,13 @@ export default function HomeContent({
               })}
             </div>
 
-            {/* A–Z letter strip — browse mode only */}
+            {/* A to Z letter strip - browse mode only */}
             {!hasSearch && letters.length > 1 && (
               <div
                 role="group"
                 aria-label={t.browseByLetter}
                 className="horizontal-fade-scroll"
-                style={{ display: "flex", gap: 4, margin: "10px auto 0", padding: "0 20px", maxWidth: "40rem", overflowX: "auto", scrollbarWidth: "none" }}
+                style={{ display: "flex", gap: 0, margin: "8px auto 0", padding: "0 20px", maxWidth: "40rem", overflowX: "auto", scrollbarWidth: "none" }}
               >
                 {letters.map((letter) => {
                   const active = activeLetter === letter;
@@ -561,8 +570,8 @@ export default function HomeContent({
                       aria-pressed={active}
                       style={{
                         flexShrink: 0,
-                        minWidth: 38,
-                        minHeight: 40,
+                        minWidth: 44,
+                        minHeight: 44,
                         padding: 0,
                         fontSize: "var(--text-xs)",
                         fontWeight: active ? 700 : 500,
@@ -582,12 +591,10 @@ export default function HomeContent({
               </div>
             )}
 
-            {/* Recently viewed — mobile only (desktop shows it in the side panel) */}
-            {!hasActiveFilters && recentSongs.length > 0 && (
+            {/* Recently viewed - mobile only (desktop shows it in the side panel) */}
+            {!hasActiveFilters && <div className="home-recents-slot mobile-only" style={{ maxWidth: "40rem", margin: "18px auto 0" }}>{recentSongs.length > 0 && (
               <nav
-                className="mobile-only"
-                aria-label="Recently viewed songs"
-                style={{ maxWidth: "40rem", margin: "18px auto 0" }}
+                aria-label={t.recentlyViewed}
               >
                 <p
                   style={{
@@ -642,24 +649,24 @@ export default function HomeContent({
                   ))}
                 </div>
               </nav>
-            )}
+            )}</div>}
 
             {/* One-time long-press tip */}
-            {hintState === "show" && favourites.length === 0 && recentIds.length >= 2 && !hasActiveFilters && (
-              <div className="fade-up" style={{ maxWidth: "40rem", margin: "16px auto 0", padding: "0 20px" }}>
+            {!hasActiveFilters && <div className="home-tip-slot">{hintState === "show" && favourites.length === 0 && recentIds.length >= 2 && (
+              <div className="fade-up" style={{ maxWidth: "40rem", margin: "0 auto", padding: "16px 20px 0" }}>
                 <div
                   style={{
                     display: "flex",
                     alignItems: "center",
                     gap: 10,
-                    padding: "6px 6px 6px 14px",
+                    padding: "4px 4px 4px 14px",
                     background: "var(--accent-dim)",
                     border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
                     borderRadius: "var(--radius-md)",
                   }}
                 >
                   <Heart size={14} aria-hidden="true" style={{ color: "var(--accent)", flexShrink: 0 }} />
-                  <p style={{ flex: 1, margin: 0, fontSize: "var(--text-xs)", color: "var(--text-secondary)", lineHeight: 1.5 }}>
+                  <p style={{ flex: 1, margin: 0, fontSize: "var(--text-xs)", color: "var(--text-primary)", lineHeight: 1.5 }}>
                     {t.longPressHint}
                   </p>
                   <button
@@ -670,8 +677,8 @@ export default function HomeContent({
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      width: 40,
-                      height: 40,
+                      width: 44,
+                      height: 44,
                       border: "none",
                       borderRadius: "var(--radius-pill)",
                       background: "transparent",
@@ -684,10 +691,10 @@ export default function HomeContent({
                   </button>
                 </div>
               </div>
-            )}
+            )}</div>}
 
             {/* Song List */}
-            <main id="main-content" className="home-song-list" style={{ maxWidth: "40rem", margin: "0 auto", padding: "0 20px", paddingBottom: "calc(var(--nav-clearance) + 16px)" }}>
+            <div className="home-song-list" style={{ maxWidth: "40rem", margin: "0 auto", padding: "0 20px", paddingBottom: "calc(var(--nav-clearance) + 16px)" }}>
               {filtered.length === 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "48px 24px", textAlign: "center" }}>
                   <SearchX size={48} strokeWidth={1.2} style={{ color: "var(--text-muted)", opacity: 0.4 }} />
@@ -835,8 +842,8 @@ export default function HomeContent({
                   )}
                 </>
               )}
-            </main>
-          </div>
+            </div>
+          </main>
 
           {/* RIGHT PANEL - desktop only (CSS hides on mobile) */}
           <aside className="home-side" aria-label="Library info panel">
@@ -855,7 +862,7 @@ export default function HomeContent({
                   <button
                     type="button"
                     onClick={clearRecentSongs}
-                    style={{ border: "none", background: "transparent", color: "var(--accent)", fontSize: "var(--text-xs)", fontWeight: 600, cursor: "pointer", minHeight: 44, padding: "0 4px" }}
+                    style={{ border: "none", background: "transparent", color: "var(--accent)", fontSize: "var(--text-xs)", fontWeight: 600, cursor: "pointer", minWidth: 44, minHeight: 44, padding: "0 4px" }}
                   >
                     {t.clear}
                   </button>

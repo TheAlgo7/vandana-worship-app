@@ -11,7 +11,7 @@ const BASE_URL = "https://vandanaapp.vercel.app";
 // build (SEO), so a deploy already refreshes every song; weekly time-based
 // revalidation is just a safety net for edits made without a redeploy. Daily
 // revalidation across ~3k songs was the bulk of the project's ISR writes, so
-// this is weekly (604800s) — a redeploy still propagates fixes immediately.
+// this is weekly (604800s) - a redeploy still propagates fixes immediately.
 export const revalidate = 604800;
 
 export async function generateStaticParams() {
@@ -42,7 +42,7 @@ export async function generateMetadata({
       url: `${BASE_URL}/song/${id}`,
       type: "article",
       locale: "hi_IN",
-      images: [{ url: `${BASE_URL}/icons/og-image.png`, width: 1200, height: 630 }],
+      images: [{ url: `${BASE_URL}/icons/og-image.jpg`, width: 1200, height: 630 }],
     },
   };
 }

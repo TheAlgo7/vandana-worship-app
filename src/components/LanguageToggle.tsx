@@ -2,6 +2,7 @@
 
 import type { Language } from "@/lib/getSongs";
 import { getOrderedLanguages } from "@/lib/languagePreference";
+import { useUIStrings } from "@/lib/uiStrings";
 
 interface LanguageToggleProps {
   available: Language[];
@@ -14,11 +15,14 @@ export default function LanguageToggle({
   current,
   onChange,
 }: LanguageToggleProps) {
+  const { t } = useUIStrings();
   if (available.length < 2) return null;
   const languages = getOrderedLanguages(available);
 
   return (
     <div
+      role="group"
+      aria-label={t.lyricsLanguage}
       style={{
         display: "inline-flex",
         position: "relative",
@@ -30,6 +34,8 @@ export default function LanguageToggle({
       {languages.map((lang) => (
         <button
           key={lang}
+          type="button"
+          aria-pressed={current === lang}
           onClick={() => onChange(lang)}
           style={{
             position: "relative",
@@ -38,23 +44,13 @@ export default function LanguageToggle({
             fontSize: "var(--text-xs)",
             fontWeight: current === lang ? 600 : 400,
             background: current === lang ? "var(--accent)" : "transparent",
-            color: current === lang ? "var(--bg-base)" : "var(--text-muted)",
+            color: current === lang ? "var(--bg-base)" : "var(--text-secondary)",
             border: "none",
             cursor: "pointer",
-            boxShadow: current === lang ? "0 2px 8px rgba(196,170,126,0.25)" : "none",
-            transition: "color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast)",
+            transition: "color var(--transition-fast), background var(--transition-fast)",
           }}
         >
-          <span
-            style={{
-              position: "relative",
-              zIndex: 1,
-              opacity: current === lang ? 1 : 0.72,
-              transition: "opacity var(--transition-fast)",
-            }}
-          >
-            {lang === "hinglish" ? "Hinglish" : "Hindi"}
-          </span>
+          {lang === "hinglish" ? "Hinglish" : "Hindi"}
         </button>
       ))}
     </div>

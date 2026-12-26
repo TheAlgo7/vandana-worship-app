@@ -1,7 +1,7 @@
 /**
  * Asks the service worker to pre-cache song pages so they open without
  * signal. Fire-and-forget: silently does nothing when no worker is active
- * (first visit, unsupported browser) — pages then cache on navigation
+ * (first visit, unsupported browser) - pages then cache on navigation
  * like before.
  */
 export function requestSongPrecache(ids: string[], options?: { includePresent?: boolean }) {
@@ -17,6 +17,6 @@ export function requestSongPrecache(ids: string[], options?: { includePresent?: 
       registration.active?.postMessage({ type: "CACHE_URLS", urls });
     })
     .catch(() => {
-      /* no active worker — nothing to do */
+      /* no active worker - nothing to do */
     });
 }
