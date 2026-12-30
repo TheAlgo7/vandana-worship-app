@@ -28,6 +28,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Keep the old origin usable for installed apps and the client-side
+      // favourites/setlist transfer in addressMove.ts, but out of search.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "vandanaapp\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       {
         source: "/(.*)",
         headers: [
